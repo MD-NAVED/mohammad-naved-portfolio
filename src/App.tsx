@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Analytics } from '@vercel/analytics/react';
 import {
@@ -75,11 +75,43 @@ export interface ProjectPreview {
   caption: string;
 }
 
+export type ProjectCategory = 'AI & Agents' | 'Full-Stack SaaS' | 'IoT & 3D';
+export type ProjectFilter = 'All' | ProjectCategory;
+export type PortfolioView = 'home' | 'projects' | 'experience' | 'services' | 'contact';
+
+const VIEW_TO_HASH: Record<PortfolioView, string> = {
+  home: '#home',
+  projects: '#projects',
+  experience: '#experience',
+  services: '#capabilities',
+  contact: '#contact'
+};
+
+function parseViewFromHash(hash: string): PortfolioView {
+  const normalized = hash.replace(/^#\/?/, '').trim().toLowerCase();
+  switch (normalized) {
+    case 'projects':
+      return 'projects';
+    case 'experience':
+      return 'experience';
+    case 'capabilities':
+    case 'services':
+      return 'services';
+    case 'contact':
+      return 'contact';
+    case 'home':
+    case '':
+    default:
+      return 'home';
+  }
+}
+
 export interface ProjectItem {
   id: number;
   title: string;
   domain: string;
   role?: string;
+  categories: ('AI & Agents' | 'Full-Stack SaaS' | 'IoT & 3D')[];
   tags: string[];
   summary: string[];
   liveLink?: string;
@@ -109,6 +141,7 @@ const projectsData: ProjectItem[] = [
     title: "Codtrex AI — Boutique AI Engineering Studio",
     domain: "Startup & AI Engineering",
     role: "Founder & Lead AI Engineer",
+    categories: ['AI & Agents', 'Full-Stack SaaS'],
     featuredBadge: "Flagship Startup",
     metrics: [
       { label: "Primary Latency", value: "400ms (Groq 70B)" },
@@ -143,6 +176,7 @@ const projectsData: ProjectItem[] = [
     title: "4Layers — Google-Certified Commercial IoT Ecosystem",
     domain: "Commercial IoT & Cloud Infrastructure",
     role: "Lead IoT & Cloud Systems Architect",
+    categories: ['IoT & 3D', 'Full-Stack SaaS'],
     featuredBadge: "Official Google Certified",
     metrics: [
       { label: "Google Certification", value: "71 / 75 Tests Passed" },
@@ -177,6 +211,7 @@ const projectsData: ProjectItem[] = [
     title: "StackPharmacy — Cloud Pharmacy SaaS, GST POS & Founder CRM",
     domain: "B2B SaaS, GST POS & Multi-Tenant CRM",
     role: "Founder, Product Architect & Full-Stack Engineer",
+    categories: ['Full-Stack SaaS', 'AI & Agents'],
     featuredBadge: "Live B2B SaaS",
     metrics: [
       { label: "WAN Import Benchmark", value: "3,300 Rows / 1.834s" },
@@ -230,6 +265,7 @@ const projectsData: ProjectItem[] = [
     title: "UsedTech Market — Verified PC Hardware Marketplace",
     domain: "Verified Marketplace & E-Commerce",
     role: "Product Architect & Full-Stack Engineer",
+    categories: ['Full-Stack SaaS'],
     featuredBadge: "Verified E-Commerce",
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Prisma", "SQLite", "TanStack Query", "Zustand"],
     summary: [
@@ -244,6 +280,7 @@ const projectsData: ProjectItem[] = [
     title: "AI-Assisted 3D, Blender 5.2 Automation & Gameplay Systems (UE5 & MCP)",
     domain: "3D Automation, Game Dev & Interactive Systems",
     role: "Systems, 3D Pipeline & Gameplay Developer",
+    categories: ['IoT & 3D', 'AI & Agents'],
     featuredBadge: "3D Automation & UE5",
     tags: ["Unreal Engine 5", "Blender 5.2 (EEVEE/Cycles)", "Model Context Protocol (MCP)", "Python", "C++", "Physics & Blueprints"],
     githubLink: "https://github.com/MD-NAVED/AstraTower",
@@ -265,6 +302,7 @@ const projectsData: ProjectItem[] = [
     id: 105,
     title: "AutoApply AI — Automated Job Application System",
     domain: "AI Automation",
+    categories: ['AI & Agents'],
     tags: ["Python", "JavaScript", "Gemini AI", "Automation"],
     liveLink: "https://autoapply-ai-alpha.vercel.app/",
     githubLink: "https://github.com/MD-NAVED/autoapply-ai",
@@ -285,6 +323,7 @@ const projectsData: ProjectItem[] = [
     id: 106,
     title: "Analyst.AI — AI-Powered Data Analytics Suite",
     domain: "Frontend Architecture & BI",
+    categories: ['AI & Agents', 'Full-Stack SaaS'],
     tags: ["React", "TypeScript", "Recharts", "Gemini AI", "Analytics"],
     liveLink: "https://analystdotai.vercel.app/",
     previews: [
@@ -304,8 +343,8 @@ const projectsData: ProjectItem[] = [
 
 
 interface PromptTerminalProps {
-  currentView: 'home' | 'projects' | 'experience' | 'contact';
-  setCurrentView: (view: 'home' | 'projects' | 'experience' | 'contact') => void;
+  currentView: PortfolioView;
+  setCurrentView: (view: PortfolioView) => void;
   isDarkMode: boolean;
   setIsDarkMode: (dark: boolean) => void;
   sendEmail: (name: string, email: string, message: string) => Promise<boolean>;
@@ -388,10 +427,12 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
           finalResponseText = `Switched theme to ${mode} mode successfully.`;
         } 
         else if (name === 'navigate_site') {
-          const section = args.section;
-          toolLog = `🌐 Navigating view to ${section.toUpperCase()}...`;
-          setCurrentView(section);
-          finalResponseText = `Navigating you directly to my ${section} page.`;
+          const rawSection = String(args?.section || 'home');
+          const targetView = parseViewFromHash(rawSection);
+          const displaySection = targetView === 'services' ? 'CAPABILITIES' : targetView.toUpperCase();
+          toolLog = `🌐 Navigating view to ${displaySection}...`;
+          setCurrentView(targetView);
+          finalResponseText = `Navigating you directly to my ${targetView === 'services' ? 'capabilities' : targetView} page.`;
         } 
         else if (name === 'send_email') {
           toolLog = "✉️ Sending email handshake...";
@@ -452,14 +493,96 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
     }
   };
 
-  const parseMarkdown = (text: string) => {
-    const parts = text.split(/\*\*([^*]+)\*\*/g);
-    return parts.map((part, index) => {
-      if (index % 2 === 1) {
-        return <strong key={index} className="font-extrabold text-neutral-950 dark:text-white">{part}</strong>;
+  const parseMarkdown = (text: string): React.ReactNode[] => {
+    const linkClass =
+      'underline underline-offset-2 font-semibold hover:opacity-80';
+
+    const renderBoldOnly = (segment: string, keyPrefix: string): React.ReactNode[] => {
+      const parts = segment.split(/\*\*([^*]+)\*\*/g);
+      return parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <strong key={`${keyPrefix}-b-${index}`} className="font-extrabold text-neutral-950 dark:text-white">
+            {part}
+          </strong>
+        ) : (
+          part
+        )
+      );
+    };
+
+    const renderTokens = (segment: string, keyPrefix: string, allowBold: boolean): React.ReactNode[] => {
+      const tokenRegex = allowBold
+        ? /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|(https:\/\/[^\s<>]+)/g
+        : /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|(https:\/\/[^\s<>]+)/g;
+
+      const nodes: React.ReactNode[] = [];
+      let lastIndex = 0;
+      let match: RegExpExecArray | null;
+      let tokenIdx = 0;
+
+      while ((match = tokenRegex.exec(segment)) !== null) {
+        if (match.index > lastIndex) {
+          nodes.push(segment.slice(lastIndex, match.index));
+        }
+
+        if (match[1] && match[2]) {
+          const label = match[1];
+          const url = match[2];
+          nodes.push(
+            <a
+              key={`${keyPrefix}-md-${tokenIdx}`}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              {allowBold ? renderBoldOnly(label, `${keyPrefix}-mdl-${tokenIdx}`) : label}
+            </a>
+          );
+        } else if (allowBold && match[3]) {
+          nodes.push(
+            <strong key={`${keyPrefix}-b-${tokenIdx}`} className="font-extrabold text-neutral-950 dark:text-white">
+              {renderTokens(match[3], `${keyPrefix}-bi-${tokenIdx}`, false)}
+            </strong>
+          );
+        } else {
+          const rawUrl = allowBold ? match[4] : match[3];
+          if (rawUrl) {
+            const cleanUrl = rawUrl.replace(/[.,)]+$/, '');
+            const trailing = rawUrl.slice(cleanUrl.length);
+            if (cleanUrl.length > 'https://'.length) {
+              nodes.push(
+                <a
+                  key={`${keyPrefix}-url-${tokenIdx}`}
+                  href={cleanUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  {cleanUrl}
+                </a>
+              );
+              if (trailing) {
+                nodes.push(trailing);
+              }
+            } else {
+              nodes.push(rawUrl);
+            }
+          }
+        }
+
+        lastIndex = tokenRegex.lastIndex;
+        tokenIdx++;
       }
-      return part;
-    });
+
+      if (lastIndex < segment.length) {
+        nodes.push(segment.slice(lastIndex));
+      }
+
+      return nodes;
+    };
+
+    return renderTokens(text, 'md', true);
   };
 
   const handleQuickAction = (text: string) => {
@@ -479,7 +602,7 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
       {/* Dynamic ambient glow behind the chat container */}
       <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 opacity-20 blur-md group-hover:opacity-30 transition duration-500"></div>
       
-      <div className="relative w-full bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl rounded-3xl border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-800 dark:text-neutral-300 font-sans overflow-hidden shadow-2xl flex flex-col h-[480px] text-left">
+      <div className="relative w-full bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl rounded-3xl border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-800 dark:text-neutral-300 font-sans overflow-hidden shadow-2xl flex flex-col h-[500px] max-h-[82vh] text-left">
         {/* Window Titlebar */}
         <div className="bg-neutral-50 dark:bg-[#121212]/90 backdrop-blur-md px-5 py-4 flex items-center justify-between border-b border-neutral-200/60 dark:border-neutral-900/60 select-none">
           <div className="flex items-center space-x-2">
@@ -514,7 +637,7 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
                   </div>
                 )}
                 <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed shadow-sm ${
+                  className={`max-w-[80%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed shadow-sm [overflow-wrap:anywhere] ${
                     msg.sender === 'user'
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 rounded-tr-none font-medium'
                       : 'bg-neutral-100 dark:bg-[#161616] text-neutral-800 dark:text-neutral-200 rounded-tl-none border border-neutral-200/30 dark:border-neutral-800/30'
@@ -544,38 +667,27 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
 
         {/* Footer Area */}
         <div className="p-4 bg-neutral-50/50 dark:bg-[#0c0c0c]/80 backdrop-blur-md border-t border-neutral-200/60 dark:border-neutral-900/60 flex flex-col gap-3">
-          {/* Quick Actions Scrollable */}
-          <div className="flex gap-2 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden select-none">
-            <button 
-              onClick={() => handleQuickAction('Show me your projects')}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              📂 Projects
-            </button>
-            <button 
-              onClick={() => handleQuickAction('List your top skills')}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              🛠️ Skills
-            </button>
-            <button 
-              onClick={() => handleQuickAction('Tell me about your Game Dev, Unreal Engine 5, and MCP experience')}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              🎮 Game Dev &amp; 3D
-            </button>
-            <button 
-              onClick={() => handleQuickAction('Download your CV')}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              📄 Download Resume
-            </button>
-            <button 
-              onClick={() => handleQuickAction('How can I contact you?')}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              ✉️ Contact Info
-            </button>
+          {/* Quick Actions */}
+          <div className="flex flex-wrap gap-1.5 select-none">
+            {[
+              { label: 'Projects', icon: '📂', prompt: 'Show me your projects' },
+              { label: 'StackPharmacy', icon: '💊', prompt: 'Tell me about StackPharmacy and Founder CRM' },
+              { label: 'Skills', icon: '🛠️', prompt: 'List your top skills' },
+              { label: '3D & MCP', icon: '🎮', prompt: 'Tell me about your UE5, Blender 5.2, and MCP 3D automation experience' },
+              { label: 'Resume', icon: '📄', prompt: 'Download your CV' },
+              { label: 'Contact', icon: '✉️', prompt: 'How can I contact you?' }
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                disabled={isRunning}
+                onClick={() => handleQuickAction(chip.prompt)}
+                className="px-2.5 py-1 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 disabled:opacity-50 transition-colors shadow-xs inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              >
+                <span aria-hidden="true">{chip.icon}</span>
+                <span>{chip.label}</span>
+              </button>
+            ))}
           </div>
 
           {/* Form Input */}
@@ -784,14 +896,36 @@ function PreviewLightbox({
 }
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<'home' | 'projects' | 'experience' | 'services' | 'contact'>('home');
+  const [currentView, setCurrentViewState] = useState<PortfolioView>(() =>
+    typeof window !== 'undefined' ? parseViewFromHash(window.location.hash) : 'home'
+  );
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('All');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [lightboxPreview, setLightboxPreview] = useState<ProjectPreview | null>(null);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  const viewsList: ('home' | 'projects' | 'experience' | 'services' | 'contact')[] = ['home', 'projects', 'experience', 'services', 'contact'];
+  const viewsList: PortfolioView[] = ['home', 'projects', 'experience', 'services', 'contact'];
+
+  const navigateToView = useCallback((nextView: PortfolioView) => {
+    setCurrentViewState(nextView);
+    if (typeof window !== 'undefined') {
+      const targetHash = VIEW_TO_HASH[nextView];
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextView = parseViewFromHash(window.location.hash);
+      setCurrentViewState((prev) => (prev === nextView ? prev : nextView));
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -853,9 +987,9 @@ export default function App() {
       const currentIndex = viewsList.indexOf(currentView);
 
       if (isLeftSwipe && currentIndex < viewsList.length - 1) {
-        setCurrentView(viewsList[currentIndex + 1]);
+        navigateToView(viewsList[currentIndex + 1]);
       } else if (isRightSwipe && currentIndex > 0) {
-        setCurrentView(viewsList[currentIndex - 1]);
+        navigateToView(viewsList[currentIndex - 1]);
       }
     };
 
@@ -867,7 +1001,7 @@ export default function App() {
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);
     };
-  }, [touchStart, touchEnd, currentView, isTerminalOpen, selectedProject, lightboxPreview, isMobileMenuOpen]);
+  }, [touchStart, touchEnd, currentView, navigateToView, isTerminalOpen, selectedProject, lightboxPreview, isMobileMenuOpen]);
 
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
@@ -986,6 +1120,8 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setIsMobileMenuOpen(false);
+    setSelectedProject(null);
+    setLightboxPreview(null);
   }, [currentView]);
 
   const pageVariants = {
@@ -994,13 +1130,32 @@ export default function App() {
     exit: { opacity: 0, y: -15, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } }
   };
 
-  const navLinks = [
+  const navLinks: { id: PortfolioView; label: string }[] = [
     { id: 'home', label: 'Home' },
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
     { id: 'services', label: 'Capabilities' },
     { id: 'contact', label: 'Contact' }
   ];
+
+  const projectFilterCategories: ProjectFilter[] = [
+    'All',
+    'AI & Agents',
+    'Full-Stack SaaS',
+    'IoT & 3D'
+  ];
+
+  const projectCategoryCounts: Record<ProjectFilter, number> = {
+    All: projectsData.length,
+    'AI & Agents': projectsData.filter((p) => p.categories.includes('AI & Agents')).length,
+    'Full-Stack SaaS': projectsData.filter((p) => p.categories.includes('Full-Stack SaaS')).length,
+    'IoT & 3D': projectsData.filter((p) => p.categories.includes('IoT & 3D')).length
+  };
+
+  const filteredProjects =
+    projectFilter === 'All'
+      ? projectsData
+      : projectsData.filter((project) => project.categories.includes(projectFilter));
 
   return (
     <div className={isDarkMode ? 'dark bg-[#0a0a0a]' : 'bg-[#FAFAFA]'}>
@@ -1065,7 +1220,7 @@ export default function App() {
               {navLinks.map((link) => (
                 <motion.button
                   key={link.id}
-                  onClick={() => setCurrentView(link.id as any)}
+                  onClick={() => navigateToView(link.id)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className={`transition-all duration-300 relative py-2 cursor-pointer ${currentView === link.id ? 'text-neutral-900 dark:text-neutral-100' : 'text-neutral-400 dark:text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300'}`}
@@ -1162,7 +1317,7 @@ export default function App() {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     key={link.id}
-                    onClick={() => setCurrentView(link.id as any)}
+                    onClick={() => navigateToView(link.id)}
                     className={`text-3xl font-medium tracking-tighter cursor-pointer ${currentView === link.id ? 'text-neutral-900 dark:text-neutral-100' : 'text-neutral-400 dark:text-neutral-600'}`}
                   >
                     {link.label}
@@ -1212,7 +1367,7 @@ export default function App() {
                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-7">
                          <motion.button
                            type="button"
-                           onClick={() => setCurrentView('projects')}
+                           onClick={() => navigateToView('projects')}
                            whileHover={{ scale: 1.03, y: -1 }}
                            whileTap={{ scale: 0.97 }}
                            transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -1261,7 +1416,7 @@ export default function App() {
                          whileTap={{ scale: 0.98 }}
                          transition={{ type: "spring", stiffness: 400, damping: 20 }}
                          className="w-full bg-white dark:bg-neutral-900/90 text-neutral-900 dark:text-white p-8 rounded-2xl flex justify-between items-center group border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer shadow-xl"
-                         onClick={() => setCurrentView('services')}
+                         onClick={() => navigateToView('services')}
                        >
                          <div className="w-full flex justify-between items-center">
                            <div className="space-y-1">
@@ -1315,7 +1470,7 @@ export default function App() {
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
                            whileInView={{ opacity: 1, y: 0 }}
-                           viewport={{ once: true, margin: "-80px" }}
+                           viewport={{ once: true, amount: "some" }}
                            transition={{ duration: 0.6, delay: 0, ease: [0.16, 1, 0.3, 1] }}
                            whileHover={{ 
                              y: -8, 
@@ -1333,7 +1488,7 @@ export default function App() {
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
                            whileInView={{ opacity: 1, y: 0 }}
-                           viewport={{ once: true, margin: "-80px" }}
+                           viewport={{ once: true, amount: "some" }}
                            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                            whileHover={{ 
                              y: -8, 
@@ -1351,7 +1506,7 @@ export default function App() {
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
                            whileInView={{ opacity: 1, y: 0 }}
-                           viewport={{ once: true, margin: "-80px" }}
+                           viewport={{ once: true, amount: "some" }}
                            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                            whileHover={{ 
                              y: -8, 
@@ -1369,7 +1524,7 @@ export default function App() {
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
                            whileInView={{ opacity: 1, y: 0 }}
-                           viewport={{ once: true, margin: "-80px" }}
+                           viewport={{ once: true, amount: "some" }}
                            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                            whileHover={{ 
                              y: -8, 
@@ -1387,7 +1542,7 @@ export default function App() {
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
                            whileInView={{ opacity: 1, y: 0 }}
-                           viewport={{ once: true, margin: "-80px" }}
+                           viewport={{ once: true, amount: "some" }}
                            transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
                            whileHover={{ 
                              y: -8, 
@@ -1405,7 +1560,7 @@ export default function App() {
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
                            whileInView={{ opacity: 1, y: 0 }}
-                           viewport={{ once: true, margin: "-80px" }}
+                           viewport={{ once: true, amount: "some" }}
                            transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
                            whileHover={{ 
                              y: -8, 
@@ -1429,25 +1584,55 @@ export default function App() {
 
              {/* PROJECTS VIEW */}
              {currentView === 'projects' && (
-               <motion.div key="projects" variants={pageVariants} initial="initial" animate="animate" exit="exit" className="space-y-12">
+               <motion.div key="projects" variants={pageVariants} initial="initial" animate="animate" exit="exit" className="space-y-10">
                  
-                 <div className="border-b border-neutral-200 dark:border-neutral-800 pb-8 rounded-t-lg">
-                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/80 dark:border-white/10 text-neutral-800 dark:text-neutral-200 text-xs font-bold tracking-widest uppercase mb-3">
-                     <Rocket className="w-3.5 h-3.5" />
-                     Shipped &amp; Live Systems
+                 <div className="space-y-6">
+                   <div className="border-b border-neutral-200 dark:border-neutral-800 pb-8 rounded-t-lg">
+                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-white/[0.06] border border-neutral-200/80 dark:border-white/10 text-neutral-800 dark:text-neutral-200 text-xs font-bold tracking-widest uppercase mb-3">
+                       <Rocket className="w-3.5 h-3.5" />
+                       Shipped &amp; Live Systems
+                     </div>
+                     <h2 className="text-3xl md:text-5xl font-medium tracking-tighter text-neutral-900 dark:text-neutral-100 transition-colors">Featured Projects</h2>
+                     <p className="text-neutral-500 dark:text-neutral-400 mt-4 max-w-2xl font-light leading-relaxed">Production B2B SaaS platforms, verified hardware marketplaces, commercial IoT systems, and autonomous AI agent architectures designed, architected, and shipped end-to-end.</p>
                    </div>
-                   <h2 className="text-3xl md:text-5xl font-medium tracking-tighter text-neutral-900 dark:text-neutral-100 transition-colors">Featured Projects</h2>
-                   <p className="text-neutral-500 dark:text-neutral-400 mt-4 max-w-2xl font-light leading-relaxed">Production B2B SaaS platforms, verified hardware marketplaces, commercial IoT systems, and autonomous AI agent architectures designed, architected, and shipped end-to-end.</p>
+
+                   <div
+                     role="tablist"
+                     aria-label="Filter projects by category"
+                     className="flex flex-wrap items-center gap-2"
+                   >
+                     {projectFilterCategories.map((category) => {
+                       const isActive = projectFilter === category;
+                       return (
+                         <button
+                           key={category}
+                           type="button"
+                           role="tab"
+                           aria-selected={isActive}
+                           onClick={() => setProjectFilter(category)}
+                           className={`inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-all cursor-pointer ${
+                             isActive
+                               ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white shadow-sm'
+                               : 'bg-white/60 dark:bg-[#111111]/60 text-neutral-600 dark:text-neutral-400 border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-900 dark:hover:text-neutral-100'
+                           }`}
+                         >
+                           <span>{category}{' '}</span>
+                           <span className={`ml-1 font-mono text-[11px] ${isActive ? 'opacity-80' : 'text-neutral-400 dark:text-neutral-500'}`}>
+                             ({projectCategoryCounts[category]})
+                           </span>
+                         </button>
+                       );
+                     })}
+                   </div>
                  </div>
                  
                  <div className="space-y-10">
-                   {projectsData.map((project, idx) => (
+                   {filteredProjects.map((project, idx) => (
                       <motion.div 
                         key={project.id}
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-100px" }}
-                        transition={{ duration: 0.7, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.25), ease: [0.16, 1, 0.3, 1] }}
                         whileHover={{ 
                           y: -8, 
                           scale: 1.01,
@@ -1561,7 +1746,7 @@ export default function App() {
                            <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">Boutique AI Engineering Studio &bull; codtrex.vercel.app</p>
                          </div>
                          <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
-                           2026 &ndash; Present
+                           2025 &ndash; Present
                          </span>
                        </div>
                        <ul className="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light mt-4">
@@ -1590,7 +1775,7 @@ export default function App() {
                             <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">Commercial IoT Fleet &bull; AWS IoT Core &bull; Google Home Ecosystem</p>
                           </div>
                           <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                            2026
+                            2025 &ndash; Present
                           </span>
                         </div>
                         <ul className="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light mt-4">
@@ -1687,7 +1872,7 @@ export default function App() {
                      <motion.div
                        initial={{ opacity: 0, x: -30 }}
                        whileInView={{ opacity: 1, x: 0 }}
-                       viewport={{ once: true, margin: "-100px" }}
+                       viewport={{ once: true, amount: "some" }}
                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                      >
                        <div className="flex items-center gap-2 mb-6 border-b border-neutral-200/50 dark:border-neutral-800/50 pb-4">
@@ -1748,7 +1933,7 @@ export default function App() {
                      <motion.div
                        initial={{ opacity: 0, x: 30 }}
                        whileInView={{ opacity: 1, x: 0 }}
-                       viewport={{ once: true, margin: "-100px" }}
+                       viewport={{ once: true, amount: "some" }}
                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                        className="space-y-12"
                      >
@@ -1887,7 +2072,7 @@ export default function App() {
                         <div>
                           <p className="text-[11px] text-neutral-400 dark:text-neutral-500 font-medium mb-4">Open to remote &amp; hybrid roles</p>
                           <motion.button 
-                            onClick={() => setCurrentView('contact')}
+                            onClick={() => navigateToView('contact')}
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="w-full py-3.5 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-neutral-950 font-bold text-xs uppercase tracking-widest transition-all cursor-pointer shadow-md"
@@ -1934,7 +2119,7 @@ export default function App() {
                         <div>
                           <p className="text-[11px] text-neutral-400 mb-4">Advisory &amp; strategic architecture</p>
                           <motion.button 
-                            onClick={() => setCurrentView('contact')}
+                            onClick={() => navigateToView('contact')}
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="w-full py-3.5 rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white/60 dark:bg-white/5 hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-neutral-900 text-neutral-900 dark:text-white font-bold text-xs uppercase tracking-widest transition-all cursor-pointer"
@@ -1981,7 +2166,7 @@ export default function App() {
                         <div>
                           <p className="text-[11px] text-neutral-400 mb-4">1–2 week focused engineering sprint</p>
                           <motion.button 
-                            onClick={() => setCurrentView('contact')}
+                            onClick={() => navigateToView('contact')}
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             className="w-full py-3.5 rounded-2xl border border-neutral-300 dark:border-neutral-700 bg-white/60 dark:bg-white/5 hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-neutral-900 text-neutral-900 dark:text-white font-bold text-xs uppercase tracking-widest transition-all cursor-pointer"
@@ -2088,7 +2273,7 @@ export default function App() {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      onClick={() => setCurrentView('contact')}
+                      onClick={() => navigateToView('contact')}
                       className="px-8 py-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-neutral-950 font-bold text-xs uppercase tracking-widest transition-all shadow-md cursor-pointer flex-shrink-0"
                     >
                       Start Discussion &rarr;
@@ -2112,7 +2297,7 @@ export default function App() {
                     <motion.div
                       initial={{ opacity: 0, x: -30 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: "-100px" }}
+                      viewport={{ once: true, amount: "some" }}
                       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                       className="md:col-span-4 space-y-8"
                     >
@@ -2170,7 +2355,7 @@ export default function App() {
                     <motion.div
                       initial={{ opacity: 0, x: 30 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: "-100px" }}
+                      viewport={{ once: true, amount: "some" }}
                       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                       className="md:col-span-8"
                     >
@@ -2267,7 +2452,7 @@ export default function App() {
           <div>
             <span>&copy; {new Date().getFullYear()} Mohammad Naved. All rights reserved.</span>
           </div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+          <div className={`flex flex-wrap justify-center gap-x-6 gap-y-3 ${currentView !== 'home' ? 'sm:pr-16 lg:pr-20' : ''}`}>
             <motion.a 
               href="https://codtrex.vercel.app" 
               target="_blank" 
@@ -2529,7 +2714,7 @@ export default function App() {
                 <PromptTerminal 
                   currentView={currentView}
                   setCurrentView={(view) => {
-                    setCurrentView(view);
+                    navigateToView(view);
                     setTimeout(() => {
                       setIsTerminalOpen(false);
                     }, 1500);
@@ -2549,7 +2734,7 @@ export default function App() {
             <motion.button
               onClick={() => {
                 const prevIndex = viewsList.indexOf(currentView) - 1;
-                setCurrentView(viewsList[prevIndex]);
+                navigateToView(viewsList[prevIndex]);
               }}
               whileHover={{ scale: 1.1, x: -3 }}
               whileTap={{ scale: 0.95 }}
@@ -2567,7 +2752,7 @@ export default function App() {
             <motion.button
               onClick={() => {
                 const nextIndex = viewsList.indexOf(currentView) + 1;
-                setCurrentView(viewsList[nextIndex]);
+                navigateToView(viewsList[nextIndex]);
               }}
               whileHover={{ scale: 1.1, x: 3 }}
               whileTap={{ scale: 0.95 }}
