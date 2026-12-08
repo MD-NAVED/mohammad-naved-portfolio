@@ -42,7 +42,11 @@ import {
   Store,
   Bot,
   ExternalLink,
-  Gamepad2
+  Gamepad2,
+  ArrowRight,
+  Play,
+  Maximize2,
+  Image as ImageIcon
 } from 'lucide-react';
 
 const techSkillsData = [
@@ -65,6 +69,12 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectPreview {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: number;
   title: string;
@@ -73,6 +83,10 @@ export interface ProjectItem {
   tags: string[];
   summary: string[];
   liveLink?: string;
+  githubLink?: string;
+  videoLink?: string;
+  videoLabel?: string;
+  previews?: { src: string; alt: string; caption: string }[];
   featuredBadge?: string;
   metrics?: ProjectMetric[];
   deepDiveProblem?: {
@@ -81,6 +95,13 @@ export interface ProjectItem {
     solution: string;
   };
 }
+
+const verifiedProofMetrics = [
+  { label: "Google Smart Home", value: "71 / 75 Certified" },
+  { label: "LearnTube.ai", value: "10/10 • Top 1%" },
+  { label: "StackPharmacy WAN", value: "3,300 Rows / 1.834s" },
+  { label: "Test Coverage", value: "200+ Automated" }
+];
 
 const projectsData: ProjectItem[] = [
   {
@@ -97,6 +118,13 @@ const projectsData: ProjectItem[] = [
     ],
     tags: ["Claude", "Gemini", "NVIDIA NIM", "GLM", "React 19", "Tailwind CSS v4", "Supabase", "MCP"],
     liveLink: "https://codtrex.vercel.app",
+    previews: [
+      {
+        src: "/previews/codtrex-live.png",
+        alt: "Codtrex AI boutique engineering studio live website screenshot",
+        caption: "Codtrex AI Studio — Live Landing & Productized Tiers (codtrex.vercel.app)"
+      }
+    ],
     summary: [
       "Founded and launched a boutique AI engineering studio delivering production-grade AI MVPs, autonomous agents, and full-stack software in 14-20 days without $15k agency markups.",
       "Engineered multi-provider AI failover gateway (Claude, Gemini, NVIDIA NIM, GLM & Groq Llama 3.3 @ 400ms) with graceful degradation and dynamic Roman Hinglish / English chat assistant.",
@@ -123,6 +151,13 @@ const projectsData: ProjectItem[] = [
       { label: "Fleet Rollback", value: "Dual-Bank Range-Resume" }
     ],
     tags: ["ESP32 (C++/FreeRTOS)", "AWS IoT Core (mTLS 8883)", "FastAPI", "Google HomeGraph API", "PostgreSQL (RDS)", "AWS App Runner", "Docker & ECR", "OTA 2.0 Range-Resume"],
+    previews: [
+      {
+        src: "/previews/4layers-architecture.png",
+        alt: "4Layers 3-Source Sync IoT & Google HomeGraph architecture diagram",
+        caption: "3-Source State Sync Architecture — ESP32, AWS IoT Shadows & Google HomeGraph (71/75 Certified)"
+      }
+    ],
     summary: [
       "Architected a production-grade IoT smart home platform connecting custom ESP32 hardware nodes (relay boards + triac fan speed controller) to AWS Cloud and Google Assistant ecosystem.",
       "Achieved Official Google Smart Home Certification: Passed 71/75 automated test cases in the official Google Test Suite with full RFC 6749 OAuth 2.0, SYNC/QUERY/EXECUTE fulfillment, and real-time HomeGraph reportStateAndNotification.",
@@ -151,6 +186,31 @@ const projectsData: ProjectItem[] = [
     ],
     tags: ["React 18", "Material UI 6", "Capacitor 8.5", "Node.js (Express)", "PostgreSQL (Supabase/AWS RDS)", "Upstash Redis", "NVIDIA NIM (Nemotron Parse)", "WASM Tesseract.js", "Next.js 14 (Founder CRM)", "Razorpay", "Docker"],
     liveLink: "https://www.stackpharmacy.in",
+    githubLink: "https://github.com/MD-NAVED/StackPharmacy",
+    videoLink: "https://www.loom.com/share/963cae256dac49c88f2f950e4625c8b9",
+    videoLabel: "5-Min Architecture Demo",
+    previews: [
+      {
+        src: "/previews/stackpharmacy-live.png",
+        alt: "StackPharmacy cloud pharmacy SaaS and GST POS live landing screenshot",
+        caption: "StackPharmacy SaaS — Interactive Bill-Scan Hero & GST POS (stackpharmacy.in)"
+      },
+      {
+        src: "/previews/founder-crm-login.png",
+        alt: "StackPharmacy Founder Superadmin CRM login screen screenshot",
+        caption: "StackPharmacy Founder CRM — Next.js 14 Superadmin Portal (medistock-admin.vercel.app)"
+      },
+      {
+        src: "/previews/stackpharmacy-banner.png",
+        alt: "StackPharmacy platform architecture and brand overview banner",
+        caption: "StackPharmacy Brand & Multi-Tenant Cloud Architecture Banner"
+      },
+      {
+        src: "/previews/blender-metrics-card.png",
+        alt: "StackPharmacy Blender 5.2 3D marketing metrics card texture",
+        caption: "Blender 5.2 + MCP Automated 3D Marketing Ad Asset"
+      }
+    ],
     summary: [
       "Scaled StackPharmacy (www.stackpharmacy.in) — a multi-device cloud pharmacy SaaS & GST POS replacing legacy single-PC software, featuring an interactive 3-step Bill-Scan Hero simulator, Savings Calculator, Ctrl+K Command Palette, Alerts Popover, and F2/F8 POS keyboard shortcuts.",
       "FEFO Auto-Allocation & WAN Scale: Engineered nearest-expiry batch selection with atomic row-level SELECT ... FOR UPDATE locks on PostgreSQL, Marg ERP/TradeEasy Excel/CSV auto-detection via UNNEST 500-row chunking (3,300 rows in 1.834s over WAN with idempotent ON CONFLICT replace), a 3.60 MB Capacitor 8.5 Android APK, and 200+ automated backend & SSR tests.",
@@ -186,6 +246,14 @@ const projectsData: ProjectItem[] = [
     role: "Systems, 3D Pipeline & Gameplay Developer",
     featuredBadge: "3D Automation & UE5",
     tags: ["Unreal Engine 5", "Blender 5.2 (EEVEE/Cycles)", "Model Context Protocol (MCP)", "Python", "C++", "Physics & Blueprints"],
+    githubLink: "https://github.com/MD-NAVED/AstraTower",
+    previews: [
+      {
+        src: "/previews/blender-metrics-card.png",
+        alt: "Blender 5.2 automated 3D marketing render metrics asset",
+        caption: "Blender 5.2 (EEVEE/Cycles) + Python + MCP Automated 3D Render Asset"
+      }
+    ],
     summary: [
       "Built automated Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product & Reels video ad pipelines (marketing_ads/) driven by deterministic scene, lighting, and camera scripting.",
       "Engineered real-time 3D interactive mechanics, character locomotion physics, and environment blockouts in Unreal Engine 5 using custom Blender 3D assets.",
@@ -199,6 +267,14 @@ const projectsData: ProjectItem[] = [
     domain: "AI Automation",
     tags: ["Python", "JavaScript", "Gemini AI", "Automation"],
     liveLink: "https://autoapply-ai-alpha.vercel.app/",
+    githubLink: "https://github.com/MD-NAVED/autoapply-ai",
+    previews: [
+      {
+        src: "/previews/autoapply-live.png",
+        alt: "AutoApply AI automated job application system live screenshot",
+        caption: "AutoApply AI — Prompt-Chained Resume & Cover Letter Generator"
+      }
+    ],
     summary: [
       "Designed a multi-step prompt chain that reads a job description, extracts requirements, and generates a tailored resume and cover letter through structured LLM calls.",
       "Engineered system prompts to keep Gemini's output format, tone, and length consistent across hundreds of varying job postings.",
@@ -211,6 +287,13 @@ const projectsData: ProjectItem[] = [
     domain: "Frontend Architecture & BI",
     tags: ["React", "TypeScript", "Recharts", "Gemini AI", "Analytics"],
     liveLink: "https://analystdotai.vercel.app/",
+    previews: [
+      {
+        src: "/previews/analyst-live.png",
+        alt: "Analyst.AI natural-language-to-SQL data analytics suite live screenshot",
+        caption: "Analyst.AI — Natural-Language-to-SQL & Recharts BI Suite (analystdotai.vercel.app)"
+      }
+    ],
     summary: [
       "Built an AI Auto-Analyst interface that converts natural-language questions into SQL queries via prompt-driven query generation across CSV and Excel datasets.",
       "Engineered automated data cleaning, outlier detection, and prompt templates for instant statistical insights and executive audits.",
@@ -519,25 +602,213 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
   );
 }
 
+interface ProjectExternalAction {
+  key: 'live' | 'github' | 'video';
+  href: string;
+  cardLabel: string;
+  modalLabel: string;
+  variant: 'primary' | 'secondary' | 'accent';
+  cardIcon: React.ReactNode;
+  modalIcon: React.ReactNode;
+}
+
+const modalActionClasses: Record<ProjectExternalAction['variant'], string> = {
+  primary: 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 shadow-md',
+  secondary: 'border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#1a1a1a] text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800',
+  accent: 'border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20'
+};
+
+function getProjectExternalLinks(project: ProjectItem): ProjectExternalAction[] {
+  const actions: ProjectExternalAction[] = [];
+  if (project.liveLink) {
+    actions.push({
+      key: 'live',
+      href: project.liveLink,
+      cardLabel: 'Live Platform',
+      modalLabel: 'Open Live Platform',
+      variant: 'primary',
+      cardIcon: <ArrowUpRight className="w-3.5 h-3.5" />,
+      modalIcon: <ExternalLink className="w-3.5 h-3.5" />
+    });
+  }
+  if (project.githubLink) {
+    actions.push({
+      key: 'github',
+      href: project.githubLink,
+      cardLabel: 'Source Code',
+      modalLabel: 'GitHub Repo',
+      variant: 'secondary',
+      cardIcon: <Github className="w-3.5 h-3.5" />,
+      modalIcon: <Github className="w-3.5 h-3.5" />
+    });
+  }
+  if (project.videoLink) {
+    actions.push({
+      key: 'video',
+      href: project.videoLink,
+      cardLabel: 'Demo Video',
+      modalLabel: project.videoLabel ? `Watch ${project.videoLabel}` : 'Watch Architecture Demo',
+      variant: 'accent',
+      cardIcon: <Play className="w-3.5 h-3.5" />,
+      modalIcon: <Play className="w-3.5 h-3.5" />
+    });
+  }
+  return actions;
+}
+
+function PreviewCard({
+  preview,
+  onZoom
+}: {
+  preview: ProjectPreview;
+  onZoom: (preview: ProjectPreview) => void;
+}) {
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <div className="h-full rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50 dark:bg-[#161616] flex flex-col">
+      {hasError ? (
+        <div className="aspect-[16/10] w-full flex flex-col items-center justify-center gap-2 px-4 text-center bg-neutral-100 dark:bg-neutral-900 text-neutral-400 dark:text-neutral-500">
+          <ImageIcon className="w-6 h-6 opacity-60" />
+          <span className="text-xs font-medium">{preview.alt}</span>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => onZoom(preview)}
+          className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950 group cursor-zoom-in text-left focus:outline-none"
+          aria-label={`Zoom preview: ${preview.caption}`}
+        >
+          <img
+            src={preview.src}
+            alt={preview.alt}
+            loading="lazy"
+            onError={() => setHasError(true)}
+            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+          <span className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+            <Maximize2 className="w-3.5 h-3.5" />
+          </span>
+        </button>
+      )}
+      <div className="px-4 py-3 flex items-center justify-between gap-3 border-t border-neutral-200/60 dark:border-neutral-800/60">
+        <p className="text-xs text-neutral-600 dark:text-neutral-300 font-medium leading-snug">
+          {preview.caption}
+        </p>
+        <a
+          href={preview.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white inline-flex items-center gap-1 shrink-0 transition-colors"
+          title="Open image in new tab"
+        >
+          <span>Full</span>
+          <ArrowUpRight className="w-3 h-3" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function PreviewLightbox({
+  preview,
+  onClose
+}: {
+  preview: ProjectPreview;
+  onClose: () => void;
+}) {
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [preview.src]);
+
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 md:p-10">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="absolute inset-0 bg-black/85 backdrop-blur-md"
+      />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ type: "spring", damping: 25, stiffness: 320 }}
+        className="relative z-10 w-full max-w-5xl rounded-3xl overflow-hidden bg-white dark:bg-[#111111] border border-neutral-200/40 dark:border-neutral-800 shadow-2xl"
+      >
+        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-neutral-200/80 dark:border-neutral-800">
+          <p className="text-xs sm:text-sm font-medium text-neutral-800 dark:text-neutral-200 truncate">
+            {preview.caption}
+          </p>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={preview.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors"
+            >
+              <span>Open Full</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors cursor-pointer"
+              aria-label="Close lightbox"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+        <div className="bg-neutral-950 flex items-center justify-center p-2 sm:p-4 max-h-[82vh]">
+          {hasError ? (
+            <div className="py-20 flex flex-col items-center gap-3 text-neutral-400">
+              <ImageIcon className="w-8 h-8 opacity-60" />
+              <p className="text-sm">{preview.alt}</p>
+            </div>
+          ) : (
+            <img
+              src={preview.src}
+              alt={preview.alt}
+              onError={() => setHasError(true)}
+              className="max-h-[76vh] w-auto max-w-full object-contain rounded-xl"
+            />
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function App() {
   const [currentView, setCurrentView] = useState<'home' | 'projects' | 'experience' | 'services' | 'contact'>('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<typeof projectsData[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [lightboxPreview, setLightboxPreview] = useState<ProjectPreview | null>(null);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const viewsList: ('home' | 'projects' | 'experience' | 'services' | 'contact')[] = ['home', 'projects', 'experience', 'services', 'contact'];
 
   useEffect(() => {
-    if (isTerminalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (lightboxPreview) {
+        setLightboxPreview(null);
+      } else if (selectedProject) {
+        setSelectedProject(null);
+      } else if (isTerminalOpen) {
+        setIsTerminalOpen(false);
+      } else if (isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
     };
-  }, [isTerminalOpen]);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxPreview, selectedProject, isTerminalOpen, isMobileMenuOpen]);
 
   // Load Microsoft Clarity dynamically if VITE_CLARITY_PROJECT_ID is present
   useEffect(() => {
@@ -563,13 +834,13 @@ export default function App() {
 
   useEffect(() => {
     const onTouchStart = (e: TouchEvent) => {
-      if (isTerminalOpen || selectedProject || isMobileMenuOpen) return;
+      if (isTerminalOpen || selectedProject || lightboxPreview || isMobileMenuOpen) return;
       setTouchEnd(null);
       setTouchStart(e.targetTouches[0].clientX);
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (isTerminalOpen || selectedProject || isMobileMenuOpen) return;
+      if (isTerminalOpen || selectedProject || lightboxPreview || isMobileMenuOpen) return;
       setTouchEnd(e.targetTouches[0].clientX);
     };
 
@@ -596,7 +867,7 @@ export default function App() {
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);
     };
-  }, [touchStart, touchEnd, currentView, isTerminalOpen, selectedProject, isMobileMenuOpen]);
+  }, [touchStart, touchEnd, currentView, isTerminalOpen, selectedProject, lightboxPreview, isMobileMenuOpen]);
 
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
@@ -704,13 +975,13 @@ export default function App() {
   const toggleDarkMode = () => setIsDarkMode(!isDarkMode);
 
   useEffect(() => {
-    if (selectedProject || isMobileMenuOpen) {
+    if (selectedProject || lightboxPreview || isMobileMenuOpen || isTerminalOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = 'unset';
     }
     return () => { document.body.style.overflow = 'unset'; }
-  }, [selectedProject, isMobileMenuOpen]);
+  }, [selectedProject, lightboxPreview, isMobileMenuOpen, isTerminalOpen]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -918,9 +1189,50 @@ export default function App() {
                          <Sparkles className="w-3.5 h-3.5" />
                          AI-Assisted Developer &bull; Prompt Engineer &bull; Full-Stack Product Builder
                        </div>
-                       <p className="text-base text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed mb-8 transition-colors mx-auto md:mx-0 font-light">
+                       <p className="text-base text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed mb-6 transition-colors mx-auto md:mx-0 font-light">
                          AI-assisted developer who designs, ships, and tests full-stack, IoT, and LLM-powered products by directing autonomous AI coding agents and workflows. Hands-on experience integrating multi-model LLMs &amp; Vision (Claude, Gemini, NVIDIA NIM, GLM), natural-language-to-SQL, Blender 5.2 + MCP 3D pipelines, and Docker/AWS cloud deployment. Shipped StackPharmacy &amp; Founder CRM, the 4Layers Google-certified smart home platform, Codtrex AI, and Analyst.AI.
                        </p>
+                       {/* Verified Engineering Proof Strip */}
+                       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-2xl mb-7">
+                         {verifiedProofMetrics.map((item) => (
+                           <div
+                             key={item.label}
+                             className="px-3.5 py-2.5 rounded-2xl bg-white/60 dark:bg-[#111111]/60 backdrop-blur-md border border-neutral-200/80 dark:border-white/10 shadow-xs text-left"
+                           >
+                             <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 leading-tight">
+                               {item.label}
+                             </div>
+                             <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5 leading-snug">
+                               {item.value}
+                             </div>
+                           </div>
+                         ))}
+                       </div>
+                       {/* Primary Hero CTAs */}
+                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-7">
+                         <motion.button
+                           type="button"
+                           onClick={() => setCurrentView('projects')}
+                           whileHover={{ scale: 1.03, y: -1 }}
+                           whileTap={{ scale: 0.97 }}
+                           transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-neutral-950 font-bold text-xs uppercase tracking-widest transition-all shadow-md cursor-pointer"
+                         >
+                           <span>View Projects</span>
+                           <ArrowRight className="w-4 h-4" />
+                         </motion.button>
+                         <motion.a
+                           href="/Mohammad_Naved_Resume.pdf"
+                           download="Mohammad_Naved_Resume.pdf"
+                           whileHover={{ scale: 1.03, y: -1 }}
+                           whileTap={{ scale: 0.97 }}
+                           transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                           className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white/70 dark:bg-white/5 hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-neutral-950 text-neutral-900 dark:text-neutral-100 font-bold text-xs uppercase tracking-widest transition-all shadow-sm cursor-pointer"
+                         >
+                           <Download className="w-4 h-4" />
+                           <span>Download CV</span>
+                         </motion.a>
+                       </div>
                        <div className="flex justify-center md:justify-start items-center space-x-4 mb-8 text-sm w-full">
                          <div className="flex items-center gap-2">
                            <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 transition-colors shadow-[0_0_10px_rgba(16,185,129,0.6)] animate-pulse"></div>
@@ -1185,7 +1497,7 @@ export default function App() {
                            ))}
                          </ul>
                          
-                         <div className="mt-10 relative z-10 flex flex-wrap gap-6 items-center">
+                         <div className="mt-10 relative z-10 flex flex-wrap gap-x-6 gap-y-3 items-center">
                             <motion.button 
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1197,9 +1509,10 @@ export default function App() {
                             >
                               Deep-Dive Case Study
                             </motion.button>
-                            {project.liveLink && (
+                            {getProjectExternalLinks(project).map((action) => (
                               <motion.a 
-                                href={project.liveLink}
+                                key={action.key}
+                                href={action.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
@@ -1207,9 +1520,9 @@ export default function App() {
                                 whileTap={{ scale: 0.95 }}
                                 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-neutral-900 dark:text-neutral-100 border-b border-neutral-900/30 dark:border-neutral-100/30 hover:border-neutral-900 dark:hover:border-neutral-100 transition-colors pb-1 cursor-pointer"
                               >
-                                Live Platform <ArrowUpRight className="w-3.5 h-3.5" />
+                                {action.cardLabel} {action.cardIcon}
                               </motion.a>
-                            )}
+                            ))}
                          </div>
                       </motion.div>
                    ))}
@@ -1483,6 +1796,28 @@ export default function App() {
                                <span className="text-neutral-400 dark:text-neutral-500 text-xs font-bold uppercase tracking-widest">Native / Fluent</span>
                            </div>
                          </div>
+                       </div>
+
+                       <div>
+                         <div className="flex items-center justify-between gap-4 mb-6">
+                           <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 transition-colors">Visual Resume Preview</h3>
+                           <a
+                             href="/Mohammad_Naved_Resume.pdf"
+                             download="Mohammad_Naved_Resume.pdf"
+                             className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors"
+                           >
+                             <Download className="w-3.5 h-3.5" />
+                             <span>PDF</span>
+                           </a>
+                         </div>
+                         <PreviewCard
+                           preview={{
+                             src: "/Mohammad_Naved_Resume_Showcase.png",
+                             alt: "Mohammad Naved 2-Page ATS-Optimized Resume Showcase",
+                             caption: "2-Page ATS-Optimized Resume Showcase"
+                           }}
+                           onZoom={setLightboxPreview}
+                         />
                        </div>
                      </motion.div>
                  </div>
@@ -2036,18 +2371,21 @@ export default function App() {
                       ))}
                     </div>
 
-                    {/* Quick Live Actions */}
-                    {selectedProject.liveLink && (
+                    {/* Quick Live, Source & Demo Actions */}
+                    {getProjectExternalLinks(selectedProject).length > 0 && (
                       <div className="flex flex-wrap gap-3 pt-2">
-                        <a
-                          href={selectedProject.liveLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-semibold hover:opacity-90 transition-opacity shadow-md"
-                        >
-                          <span>Open Live Platform</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                        {getProjectExternalLinks(selectedProject).map((action) => (
+                          <a
+                            key={action.key}
+                            href={action.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold transition-all ${modalActionClasses[action.variant]}`}
+                          >
+                            <span>{action.modalLabel}</span>
+                            {action.modalIcon}
+                          </a>
+                        ))}
                       </div>
                     )}
                   </div>
@@ -2108,6 +2446,26 @@ export default function App() {
                       </section>
                     )}
 
+                    {/* Visual Proof & Architecture Previews */}
+                    {selectedProject.previews && selectedProject.previews.length > 0 && (
+                      <section>
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-neutral-900 dark:text-neutral-100 mb-4 flex items-center gap-2">
+                          <ImageIcon className="w-3.5 h-3.5" />
+                          Visual Proof &amp; Architecture Previews
+                        </h4>
+                        <div className={`grid gap-4 ${selectedProject.previews.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'}`}>
+                          {selectedProject.previews.map((preview) => (
+                            <div key={preview.src} className="h-full">
+                              <PreviewCard
+                                preview={preview}
+                                onZoom={setLightboxPreview}
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+
                     <section>
                       <h4 className="text-xs font-bold uppercase tracking-widest text-neutral-900 dark:text-neutral-100 mb-6 transition-colors">Key Contributions &amp; Architectural Deliverables</h4>
                       <ul className="space-y-5 pl-0 md:pl-6 border-l-0 md:border-l-2 border-neutral-200 dark:border-neutral-800 text-sm md:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed font-light transition-colors">
@@ -2124,6 +2482,16 @@ export default function App() {
                 </div>
               </motion.div>
             </div>
+          )}
+        </AnimatePresence>
+
+        {/* Preview Lightbox Modal */}
+        <AnimatePresence>
+          {lightboxPreview && (
+            <PreviewLightbox
+              preview={lightboxPreview}
+              onClose={() => setLightboxPreview(null)}
+            />
           )}
         </AnimatePresence>
 
@@ -2176,7 +2544,7 @@ export default function App() {
         </AnimatePresence>
 
         {/* Desktop Navigation Arrows */}
-        {viewsList.indexOf(currentView) > 0 && !isTerminalOpen && !selectedProject && !isMobileMenuOpen && (
+        {viewsList.indexOf(currentView) > 0 && !isTerminalOpen && !selectedProject && !lightboxPreview && !isMobileMenuOpen && (
           <div className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden lg:block">
             <motion.button
               onClick={() => {
@@ -2194,7 +2562,7 @@ export default function App() {
           </div>
         )}
 
-        {viewsList.indexOf(currentView) < viewsList.length - 1 && !isTerminalOpen && !selectedProject && !isMobileMenuOpen && (
+        {viewsList.indexOf(currentView) < viewsList.length - 1 && !isTerminalOpen && !selectedProject && !lightboxPreview && !isMobileMenuOpen && (
           <div className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:block">
             <motion.button
               onClick={() => {
@@ -2212,7 +2580,7 @@ export default function App() {
           </div>
         )}
         {/* Floating AI Agent Trigger Button (Visible on other pages when terminal is closed) */}
-        {!isTerminalOpen && !selectedProject && currentView !== 'home' && (
+        {!isTerminalOpen && !selectedProject && !lightboxPreview && currentView !== 'home' && (
           <div className="fixed bottom-6 right-6 z-40 flex items-center justify-center">
             {/* Glowing breathing rings behind */}
             <div className="absolute inset-0 rounded-full bg-violet-600/40 animate-ping opacity-60 pointer-events-none" style={{ animationDuration: '3s' }}></div>
