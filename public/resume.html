@@ -15,8 +15,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #ffffff;
       color: #111111;
-      font-size: 11.5px;
-      line-height: 1.62;
+      font-size: 11px;
+      line-height: 1.55;
     }
 
     .page {
@@ -24,12 +24,16 @@
       height: 297mm;
       margin: 0 auto;
       background: #ffffff;
-      padding: 30px 44px;
+      padding: 27px 38px;
       box-sizing: border-box;
       page-break-after: always;
       break-after: page;
       overflow: hidden;
       position: relative;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
     }
 
     @media print {
@@ -41,43 +45,50 @@
         page-break-after: always;
         break-after: page;
       }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
     }
 
     /* ---- HEADER ---- */
     .header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .header-name {
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      margin-bottom: 3.5px;
       color: #0a0a0a;
     }
     .header-title {
       font-size: 11.5px;
       font-weight: 600;
       color: #2b2b2b;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       letter-spacing: 0.3px;
     }
     .header-contact {
       font-size: 10.5px;
       color: #444444;
-      line-height: 1.65;
+      line-height: 1.55;
     }
 
     /* ---- DIVIDER ---- */
     hr.divider {
       border: none;
       border-top: 1.25px solid #111111;
-      margin: 11px 0;
+      margin: 9.5px 0;
     }
 
     /* ---- SECTION ---- */
     .section {
-      margin-bottom: 15px;
+      margin-bottom: 12px;
+    }
+    .section:last-child {
+      margin-bottom: 0;
     }
     .section-title {
       font-size: 11.5px;
@@ -86,13 +97,13 @@
       letter-spacing: 0.8px;
       border-bottom: 0.75px solid #444444;
       padding-bottom: 3px;
-      margin-bottom: 10px;
+      margin-bottom: 8.5px;
       color: #0a0a0a;
     }
 
     /* ---- ENTRY ---- */
     .entry {
-      margin-bottom: 13px;
+      margin-bottom: 11px;
     }
     .entry:last-child {
       margin-bottom: 0;
@@ -104,7 +115,7 @@
       margin-bottom: 2px;
     }
     .entry-title {
-      font-size: 12px;
+      font-size: 11.75px;
       font-weight: 700;
       color: #0a0a0a;
     }
@@ -118,7 +129,7 @@
       font-size: 10.5px;
       font-style: italic;
       color: #444444;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     /* ---- BULLETS ---- */
@@ -128,11 +139,11 @@
       margin: 0;
     }
     ul.blist li {
-      padding-left: 15px;
+      padding-left: 14px;
       position: relative;
-      margin-bottom: 5px;
+      margin-bottom: 4.5px;
       color: #222222;
-      line-height: 1.58;
+      line-height: 1.54;
       font-size: 11px;
     }
     ul.blist li:last-child {
@@ -148,8 +159,8 @@
 
     /* ---- SKILLS ---- */
     .skill-row {
-      margin-bottom: 6px;
-      line-height: 1.6;
+      margin-bottom: 5px;
+      line-height: 1.54;
       font-size: 11px;
     }
     .skill-row:last-child {
@@ -162,7 +173,7 @@
 
     /* ---- SUMMARY ---- */
     .summary-text {
-      line-height: 1.68;
+      line-height: 1.58;
       color: #222222;
       font-size: 11px;
       text-align: justify;
@@ -190,7 +201,7 @@
   <div class="section">
     <div class="section-title">Professional Summary</div>
     <p class="summary-text">
-      AI-assisted developer who designs, ships, and tests full-stack web platforms, commercial IoT systems, and LLM-powered applications by directing autonomous AI coding agents and workflows. Hands-on experience integrating multi-model LLM APIs (Claude, Gemini, NVIDIA NIM, GLM), architecting structured prompt pipelines, natural-language-to-SQL querying, and cloud deployment. Owns end-to-end system architecture, interface specifications, testing gates, and edge-case debugging; directs AI agents for rapid, clean code execution. Shipped an officially certified Google Smart Home system (71 of 75 automated test cases passed), a multi-tenant cloud pharmacy SaaS, and an AI analytics platform. B.Tech in Computer Science.
+      AI-assisted developer who designs, ships, and tests full-stack SaaS platforms, commercial IoT systems, and LLM-powered applications by directing autonomous AI coding agents and workflows. Hands-on experience integrating multi-model LLM APIs (Claude, Gemini, NVIDIA NIM, GLM), structured prompt pipelines, natural-language-to-SQL querying, and cloud deployment. Owns end-to-end system architecture, schema contracts, testing gates, and edge-case debugging while directing AI agents for rapid, clean execution. Shipped a Google-certified Smart Home system (71/75 tests passed), StackPharmacy B2B SaaS &amp; Founder CRM, and Analyst.AI. B.Tech in Computer Science.
     </p>
   </div>
 
@@ -199,10 +210,10 @@
   <!-- TECHNICAL SKILLS -->
   <div class="section">
     <div class="section-title">Technical Skills</div>
-    <div class="skill-row"><span class="skill-label">AI &amp; LLM Engineering:</span> Multi-LLM APIs (Claude, Gemini, NVIDIA NIM, GLM), Prompt Engineering, Agentic Workflows, Natural-Language-to-SQL, AI Coding Agents &amp; Autonomous Workflows</div>
-    <div class="skill-row"><span class="skill-label">Web Technologies:</span> React 19, Next.js 15/16, TypeScript, JavaScript, Tailwind CSS v4, Vite, HTML5/CSS3</div>
-    <div class="skill-row"><span class="skill-label">Backend &amp; Databases:</span> FastAPI (Python), Node.js, REST APIs, Supabase, PostgreSQL, SQL, DuckDB, Python, Power BI</div>
-    <div class="skill-row"><span class="skill-label">IoT, Cloud &amp; DevOps:</span> ESP32 Firmware, MQTT Protocol, AWS IoT Core, AWS App Runner, Docker, Vercel, GitHub Actions CI/CD</div>
+    <div class="skill-row"><span class="skill-label">AI &amp; LLM Engineering:</span> Multi-LLM APIs (Claude, Gemini, NVIDIA NIM, GLM), Prompt Engineering, Agentic Workflows, Natural-Language-to-SQL, Blender 5.2 &amp; MCP (3D Automation)</div>
+    <div class="skill-row"><span class="skill-label">Web Technologies:</span> React 18/19, Next.js 14-16, TypeScript, JavaScript, Material UI 6, Tailwind CSS v4, Vite, HTML5/CSS3</div>
+    <div class="skill-row"><span class="skill-label">Backend &amp; Databases:</span> FastAPI (Python), Node.js, Express, REST APIs, PostgreSQL (RLS), Supabase, Upstash Redis, DuckDB, Razorpay, Power BI</div>
+    <div class="skill-row"><span class="skill-label">IoT, Cloud &amp; DevOps:</span> ESP32 Firmware, MQTT, AWS IoT Core, AWS App Runner, Docker, Capacitor Android, Vercel, GitHub Actions CI/CD</div>
   </div>
 
   <hr class="divider">
@@ -249,18 +260,18 @@
       </ul>
     </div>
 
-    <!-- MediStock -->
+    <!-- StackPharmacy & Founder CRM -->
     <div class="entry">
       <div class="entry-top">
-        <span class="entry-title">MediStock &mdash; Cloud Pharmacy Management SaaS &amp; POS</span>
+        <span class="entry-title">StackPharmacy &amp; Founder CRM &mdash; Cloud Pharmacy SaaS, GST POS &amp; Multi-Tenant Admin</span>
         <span class="entry-date">2025 - Present</span>
       </div>
-      <div class="entry-sub">React 18, Supabase, PostgreSQL, Capacitor Android, Vercel &bull; medistock-pos.vercel.app</div>
+      <div class="entry-sub">React 18, Next.js 14, NVIDIA NIM, PostgreSQL (RLS), Capacitor Android, Razorpay, Docker &bull; stackpharmacy.in</div>
       <ul class="blist">
-        <li>Shipped a B2B cloud pharmacy platform covering inventory management, FEFO automated batch allocation, expiry tracking, billing, and supplier accounting.</li>
-        <li>Designed a multi-tenant PostgreSQL schema with Row Level Security (RLS) to enforce strict store-level data isolation across accounts.</li>
-        <li>Engineered scale-hardened Excel/CSV import pipeline with ERP auto-detection, committing 3,300 inventory rows in under 2 seconds over WAN.</li>
-        <li>Deployed cross-platform as a responsive web app and a 3.6 MB native Android APK via Capacitor; preparing Google Play Store submission.</li>
+        <li>Rebranded &amp; scaled B2B cloud pharmacy platform (FEFO batch allocation with SELECT ... FOR UPDATE row locks, 3,300 rows in 1.83s WAN import, 3.6 MB Capacitor Android APK, interactive POS &amp; Ctrl+K workflow).</li>
+        <li>Built pure NVIDIA NIM Vision invoice scanner (Nemotron Parse + MiniMax M3.1) with quality-gated WASM Tesseract OCR fallback &amp; full Indian GST/CGST/SGST/HSN/GSTR-1 billing engine.</li>
+        <li>Built companion Next.js 14 Founder Superadmin CRM (medistock-admin.vercel.app) with NextAuth + 4-digit PIN lock, 3-tab Overview/Stores/Money Hub, Razorpay payment links, GST/HSN insights &amp; store impersonation.</li>
+        <li>Automated Blender 5.2 (EEVEE/Cycles) + MCP 30fps 3D product &amp; Reels video ad pipelines and prepared Dockerfiles for AWS migration.</li>
       </ul>
     </div>
 
@@ -358,6 +369,7 @@
     <div class="section-title">Certifications &amp; Achievements</div>
     <ul class="blist">
       <li><strong>Google Smart Home Certification:</strong> 4Layers IoT Ecosystem (71 of 75 automated test cases passed in official Google Home Test Suite).</li>
+      <li><strong>LearnTube.ai (Backed by Google for Startups):</strong> Senior TypeScript &amp; Python Engineering Assessment &mdash; 10/10 Score (Top 1% of the Week).</li>
       <li><strong>Generative AI with Gemini:</strong> Prompt Engineering and LLM Application Development.</li>
       <li><strong>Python for Data Analysis and Visualization:</strong> Exploratory data analysis, Pandas, and automated visualization pipelines.</li>
       <li><strong>SQL for Data Analytics:</strong> Multi-table relational queries, joins, subqueries, and database schema normalization.</li>
