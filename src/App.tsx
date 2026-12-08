@@ -462,7 +462,7 @@ function PromptTerminal({ currentView, setCurrentView, isDarkMode, setIsDarkMode
         {/* Footer Area */}
         <div className="p-4 bg-neutral-50/50 dark:bg-[#0c0c0c]/80 backdrop-blur-md border-t border-neutral-200/60 dark:border-neutral-900/60 flex flex-col gap-3">
           {/* Quick Actions Scrollable */}
-          <div className="flex gap-2 overflow-x-auto pb-1.5 no-scrollbar select-none">
+          <div className="flex gap-2 overflow-x-auto pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden select-none">
             <button 
               onClick={() => handleQuickAction('Show me your projects')}
               className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161616] border border-neutral-200 dark:border-neutral-800 text-[10px] font-bold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
@@ -1148,7 +1148,7 @@ export default function App() {
                          <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                          
                          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 relative z-10">
-                           <div className="flex items-center gap-2">
+                           <div className="flex flex-wrap items-center gap-2">
                              {project.featuredBadge && (
                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 flex items-center gap-1">
                                  <Sparkles className="w-3 h-3" />
@@ -1161,7 +1161,7 @@ export default function App() {
                                </span>
                              )}
                            </div>
-                           {project.domain && <span className="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest flex-shrink-0 transition-colors">{project.domain}</span>}
+                           {project.domain && <span className="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-widest max-w-full break-words transition-colors">{project.domain}</span>}
                          </div>
 
                          <div className="flex flex-wrap items-start justify-between gap-4 mb-4 relative z-10">
@@ -1384,11 +1384,11 @@ export default function App() {
                        <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-6 transition-colors">Technical Stack</h3>
                        <div className="grid grid-cols-3 gap-4 mb-12">
                          {techSkillsData.map((skill, idx) => (
-                           <div key={idx} className="relative group flex flex-col items-center justify-center">
+                           <div key={idx} className="relative group flex flex-col items-center justify-center h-full">
                              <motion.div
                                whileHover={{ scale: 1.05, y: -2 }}
                                whileTap={{ scale: 0.98 }}
-                               className="w-full p-4 rounded-2xl bg-white dark:bg-[#111111] backdrop-blur-sm border border-neutral-200 dark:border-neutral-800 flex flex-col items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgb(0,0,0,0.1)] transition-all cursor-pointer z-10"
+                               className="w-full h-full p-4 rounded-2xl bg-white dark:bg-[#111111] backdrop-blur-sm border border-neutral-200 dark:border-neutral-800 flex flex-col items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgb(0,0,0,0.1)] transition-all cursor-pointer z-10"
                              >
                                <div className="mb-2 text-neutral-700 dark:text-neutral-300">
                                  {skill.icon}
