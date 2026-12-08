@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Analytics } from '@vercel/analytics/react';
@@ -45,18 +46,18 @@ import {
 } from 'lucide-react';
 
 const techSkillsData = [
-  { name: "Unreal Engine 5 & Blender", icon: <Gamepad2 className="w-6 h-6" /> },
-  { name: "Next.js & React 19", icon: <Globe className="w-6 h-6" /> },
+  { name: "UE5 & Blender 5.2", icon: <Gamepad2 className="w-6 h-6" /> },
+  { name: "Next.js 14/16 & React", icon: <Globe className="w-6 h-6" /> },
   { name: "TypeScript", icon: <Code2 className="w-6 h-6" /> },
-  { name: "MCP & AI Tooling", icon: <Workflow className="w-6 h-6" /> },
-  { name: "Tailwind CSS v4", icon: <Sparkles className="w-6 h-6" /> },
+  { name: "MCP & 3D Automation", icon: <Workflow className="w-6 h-6" /> },
+  { name: "Tailwind v4 & MUI 6", icon: <Sparkles className="w-6 h-6" /> },
   { name: "Supabase & Postgres", icon: <Database className="w-6 h-6" /> },
   { name: "Node.js & FastAPI", icon: <Server className="w-6 h-6" /> },
   { name: "Claude, Gemini & NVIDIA", icon: <Brain className="w-6 h-6" /> },
   { name: "GLM & Open-Weights", icon: <Bot className="w-6 h-6" /> },
   { name: "ESP32 & MQTT (EMQX)", icon: <Cpu className="w-6 h-6" /> },
-  { name: "AWS & Docker", icon: <Layers className="w-6 h-6" /> },
-  { name: "Capacitor & Mobile", icon: <Smartphone className="w-6 h-6" /> }
+  { name: "AWS, Docker & RDS", icon: <Layers className="w-6 h-6" /> },
+  { name: "Capacitor & Razorpay", icon: <Smartphone className="w-6 h-6" /> }
 ];
 
 export interface ProjectMetric {
@@ -138,30 +139,30 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: 102,
-    title: "MediStock — Cloud Pharmacy POS & Clinical Inventory System",
-    domain: "B2B SaaS & Point of Sale",
+    title: "StackPharmacy — Cloud Pharmacy SaaS, GST POS & Founder CRM",
+    domain: "B2B SaaS, GST POS & Multi-Tenant CRM",
     role: "Founder, Product Architect & Full-Stack Engineer",
     featuredBadge: "Live B2B SaaS",
     metrics: [
-      { label: "WAN Import Benchmark", value: "3,300 Rows / 1.83s" },
+      { label: "WAN Import Benchmark", value: "3,300 Rows / 1.834s" },
       { label: "Race Prevention", value: "SELECT ... FOR UPDATE" },
       { label: "Native Android Shell", value: "3.60 MB APK" },
-      { label: "Test Coverage", value: "209 Automated Tests" }
+      { label: "Test Coverage", value: "200+ Backend & SSR Tests" }
     ],
-    tags: ["React 18", "MUI 6", "Capacitor 8.5 (Android)", "Node.js (Express)", "PostgreSQL (Supabase)", "Upstash Redis", "Google Gemini 3.6 Flash", "WASM Tesseract.js"],
-    liveLink: "https://medistock-pos.vercel.app",
+    tags: ["React 18", "Material UI 6", "Capacitor 8.5", "Node.js (Express)", "PostgreSQL (Supabase/AWS RDS)", "Upstash Redis", "NVIDIA NIM (Nemotron Parse)", "WASM Tesseract.js", "Next.js 14 (Founder CRM)", "Razorpay", "Docker"],
+    liveLink: "https://www.stackpharmacy.in",
     summary: [
-      "Founded and architected a multi-device cloud pharmacy POS and clinical inventory system designed for Indian retail chemists and clinic pharmacies, replacing legacy single-PC software.",
-      "FEFO (First-Expiry-First-Out) Auto-Allocation: Engineered nearest-expiry batch selection with atomic multi-batch deduction via row-level SELECT ... FOR UPDATE locks on PostgreSQL, eliminating negative stock across concurrent billing counters.",
-      "Scale-Hardened Excel/CSV Import Wizard: Engineered auto-detection for Marg ERP and TradeEasy formats, executing single atomic transactions using PostgreSQL UNNEST array batching in 500-row chunks — benchmarked at 3,300 rows committed in 1.834s over WAN with idempotent ON CONFLICT replace semantics.",
-      "Dual-Layer Wholesale Invoice Scanner: Built multi-tier AI document intelligence using Google Gemini 3.6 Flash Vision (extracting supplier, batch, expiry, rate) with on-device WebAssembly Tesseract.js and Mozilla PDF.js v4.10 fallback.",
-      "Customer Khata (Udhaar) ledger, HMAC-signed WhatsApp digital bills (INVOICE_SHARE_SECRET), and Upstash Redis distributed sliding-window rate limiting (120 req/min for billing, 10 req/5min for login).",
-      "Packaged a 3.60 MB lightweight native Android APK (Capacitor 8.5, versionCode 19) optimized for high-density counter billing and IST (+05:30) day-boundary transactional analytics."
+      "Scaled StackPharmacy (www.stackpharmacy.in) — a multi-device cloud pharmacy SaaS & GST POS replacing legacy single-PC software, featuring an interactive 3-step Bill-Scan Hero simulator, Savings Calculator, Ctrl+K Command Palette, Alerts Popover, and F2/F8 POS keyboard shortcuts.",
+      "FEFO Auto-Allocation & WAN Scale: Engineered nearest-expiry batch selection with atomic row-level SELECT ... FOR UPDATE locks on PostgreSQL, Marg ERP/TradeEasy Excel/CSV auto-detection via UNNEST 500-row chunking (3,300 rows in 1.834s over WAN with idempotent ON CONFLICT replace), a 3.60 MB Capacitor 8.5 Android APK, and 200+ automated backend & SSR tests.",
+      "Pure NVIDIA NIM Vision Invoice Scanner: Replaced Gemini invoice scanner delays with pure NVIDIA NIM Vision (nvidia/nemotron-parse + minimaxai/minimax-m3.1-flash) plus quality-gated on-device WASM Tesseract.js & Mozilla PDF.js fallback.",
+      "Full Indian GST & Retail POS Engine: MRP tax-inclusive/exclusive billing, CGST/SGST split, HSN codes, GSTR-1 export, Cash/UPI/Card/Khata (Udhaar) payment modes, HMAC-signed WhatsApp digital bills, Upstash Redis sliding-window rate limiting, and production Dockerfiles for AWS migration.",
+      "Built companion StackPharmacy Founder CRM (https://medistock-admin.vercel.app) using Next.js 14, TypeScript, NextAuth, TanStack Query & GPay-style 4-digit PIN lock — featuring a 3-tab command center (Overview, Stores slide-over drawer, Money Hub), Razorpay payment links, WhatsApp renewal alerts, per-store GST/HSN insights, and remote impersonation.",
+      "Automated 3D Marketing Ads Pipeline (marketing_ads/): Built Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product & Reels video ad pipelines."
     ],
     deepDiveProblem: {
-      issue: "Concurrent counter billing caused inventory race conditions where multiple chemists selling the same batch drove stock into negative quantities.",
-      rootCause: "Standard non-locking SELECT queries read stale quantity snapshots before issuing UPDATE statements during parallel checkout transactions.",
-      solution: "Enforced row-level locking via SELECT ... FOR UPDATE on the batches table within an isolated database transaction, ensuring serialization of stock deductions and eliminating race conditions completely."
+      issue: "Concurrent counter billing caused inventory race conditions where multiple chemists selling the same batch drove stock into negative quantities, while legacy Gemini invoice scanning introduced delays and multi-tenant stores needed full Indian GST/GSTR-1 billing and centralized founder oversight.",
+      rootCause: "Standard non-locking SELECT queries read stale quantity snapshots before issuing UPDATE statements during parallel checkout transactions, while single-provider Gemini OCR calls created latency bottlenecks on dense wholesale invoices.",
+      solution: "Enforced row-level PostgreSQL locking via SELECT ... FOR UPDATE on FEFO batch deductions (verified by 200+ automated backend & SSR tests and 3,300-row/1.834s UNNEST WAN imports), switched to pure NVIDIA NIM Vision (nvidia/nemotron-parse + minimaxai/minimax-m3.1-flash) with quality-gated WASM Tesseract.js & PDF.js fallback, added full CGST/SGST/HSN/GSTR-1 billing with Dockerized AWS readiness, and shipped the Next.js 14 Founder CRM (https://medistock-admin.vercel.app) with 4-digit PIN lock, Razorpay payment links, WhatsApp renewals, and remote store impersonation."
     }
   },
   {
@@ -180,16 +181,16 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: 107,
-    title: "AI-Assisted 3D & Gameplay Systems (UE5 & MCP)",
-    domain: "Game Development & 3D Interactive Systems",
-    role: "Systems & Gameplay Developer",
-    featuredBadge: "Game Dev & 3D R&D",
-    tags: ["Unreal Engine 5", "Blender", "Model Context Protocol (MCP)", "C++", "Python", "Physics & Blueprints"],
+    title: "AI-Assisted 3D, Blender 5.2 Automation & Gameplay Systems (UE5 & MCP)",
+    domain: "3D Automation, Game Dev & Interactive Systems",
+    role: "Systems, 3D Pipeline & Gameplay Developer",
+    featuredBadge: "3D Automation & UE5",
+    tags: ["Unreal Engine 5", "Blender 5.2 (EEVEE/Cycles)", "Model Context Protocol (MCP)", "Python", "C++", "Physics & Blueprints"],
     summary: [
+      "Built automated Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product & Reels video ad pipelines (marketing_ads/) driven by deterministic scene, lighting, and camera scripting.",
       "Engineered real-time 3D interactive mechanics, character locomotion physics, and environment blockouts in Unreal Engine 5 using custom Blender 3D assets.",
-      "Integrated Model Context Protocol (MCP) server plugins into Unreal Engine, enabling bidirectional agentic communication between LLMs and real-time game world states.",
-      "Built autonomous NPC behavior pipelines and procedural tooling that query in-engine gameplay contexts via structured AI tool-calling.",
-      "Architected modular Blueprint and C++ gameplay components designed for performance, modularity, and rapid prototyping."
+      "Integrated Model Context Protocol (MCP) server plugins into Blender and Unreal Engine, enabling bidirectional agentic communication between LLMs, 3D scene graphs, and real-time world states.",
+      "Architected modular Blueprint and C++ gameplay components, autonomous NPC behavior pipelines, and procedural 3D tooling via structured AI tool-calling."
     ]
   },
   {
@@ -918,7 +919,7 @@ export default function App() {
                          AI-Assisted Developer &bull; Prompt Engineer &bull; Full-Stack Product Builder
                        </div>
                        <p className="text-base text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed mb-8 transition-colors mx-auto md:mx-0 font-light">
-                         AI-assisted developer who designs, ships, and tests full-stack, IoT, and LLM-powered products by directing autonomous AI coding agents and workflows. Hands-on experience integrating multi-model LLMs (Claude, Gemini, NVIDIA NIM, GLM), prompt engineering, natural-language-to-SQL, and cloud deployment. Shipped a Google-certified smart home system, a multi-tenant SaaS, and an AI analytics platform.
+                         AI-assisted developer who designs, ships, and tests full-stack, IoT, and LLM-powered products by directing autonomous AI coding agents and workflows. Hands-on experience integrating multi-model LLMs &amp; Vision (Claude, Gemini, NVIDIA NIM, GLM), natural-language-to-SQL, Blender 5.2 + MCP 3D pipelines, and Docker/AWS cloud deployment. Shipped StackPharmacy &amp; Founder CRM, the 4Layers Google-certified smart home platform, Codtrex AI, and Analyst.AI.
                        </p>
                        <div className="flex justify-center md:justify-start items-center space-x-4 mb-8 text-sm w-full">
                          <div className="flex items-center gap-2">
@@ -1014,8 +1015,8 @@ export default function App() {
                          >
                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                            <Brain className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
-                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">AI Agent Pipelines &amp; Failover</h4>
-                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Multi-provider LLM failover (Claude, Gemini, NVIDIA NIM, GLM &amp; Groq), autonomous tool calling, structured JSON output formatting, and prompt evaluation.</p>
+                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">AI Agent Pipelines &amp; Vision</h4>
+                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Multi-provider LLM failover (Claude, Gemini, NVIDIA NIM Nemotron Parse, GLM &amp; Groq), autonomous MCP tool-calling, structured JSON outputs, and prompt evaluation.</p>
                          </motion.div>
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
@@ -1032,8 +1033,8 @@ export default function App() {
                          >
                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                            <Globe className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
-                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">B2B SaaS &amp; Multi-Tenant Systems</h4>
-                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Store-isolated database architectures (PostgreSQL/Supabase), RBAC, HMAC-signed founder impersonation, and live Razorpay payment engines.</p>
+                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">B2B SaaS, GST POS &amp; Founder CRM</h4>
+                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Multi-tenant PostgreSQL (Supabase/AWS RDS), Next.js 14 Founder CRM (4-digit PIN lock, remote impersonation), Indian GST/HSN billing, Razorpay links, and Docker.</p>
                          </motion.div>
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
@@ -1051,7 +1052,7 @@ export default function App() {
                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                            <Cpu className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
                            <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">Commercial IoT &amp; Cloud Fleet</h4>
-                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">ESP32 C++ firmware, EMQX MQTT routing, Google HomeGraph certification, QA Hold mode, and automated OTA 2.0 deployment pipelines.</p>
+                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">ESP32 C++ firmware, EMQX MQTT routing, Official Google HomeGraph certification (71/75 tests), QA Hold mode, and automated OTA 2.0 deployment pipelines.</p>
                          </motion.div>
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
@@ -1068,8 +1069,8 @@ export default function App() {
                          >
                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                            <Store className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
-                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">Marketplaces &amp; Algorithmic Engines</h4>
-                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Category registries, algorithmic Fair-Price engines, technician stress-testing checklists, and frictionless WhatsApp-first commerce.</p>
+                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">Marketplaces &amp; BI Analytics</h4>
+                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Algorithmic Fair-Price valuation &amp; technician checklists (UsedTech Market), WhatsApp-first commerce, and prompt-driven SQL BI dashboards (Analyst.AI).</p>
                          </motion.div>
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
@@ -1085,9 +1086,9 @@ export default function App() {
                            className="p-8 rounded-3xl bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md border border-white/60 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-300 group overflow-hidden relative cursor-pointer"
                          >
                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-                           <ShieldCheck className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
-                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">DevSecOps &amp; Webhook Automation</h4>
-                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Supabase triggers, Resend email pipelines, Telegram/WhatsApp bots, CORS lockdown, rate limiting, and 100% automated regression suites.</p>
+                           <Gamepad2 className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
+                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">Blender 5.2 &amp; UE5 3D Automation</h4>
+                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Automated Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product &amp; Reels video ad pipelines alongside Unreal Engine 5 C++/Blueprint mechanics.</p>
                          </motion.div>
                          <motion.div 
                            initial={{ opacity: 0, y: 30 }}
@@ -1103,9 +1104,9 @@ export default function App() {
                            className="p-8 rounded-3xl bg-white/40 dark:bg-[#111111]/40 backdrop-blur-md border border-white/60 dark:border-white/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-300 group overflow-hidden relative cursor-pointer"
                          >
                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-500/[0.03] via-transparent to-neutral-500/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-                           <Rocket className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
-                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">Zero-to-One Product Velocity</h4>
-                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Directing AI coding agents to architect, iterate, and deploy production-ready applications in 14-20 days with 10x iteration speed.</p>
+                           <ShieldCheck className="relative z-10 w-8 h-8 text-neutral-700 dark:text-neutral-300 mb-6 transition-colors group-hover:text-neutral-950 dark:group-hover:text-white" />
+                           <h4 className="relative z-10 text-sm font-medium text-neutral-900 dark:text-neutral-100 mb-3 transition-colors">DevSecOps &amp; Zero-to-One Velocity</h4>
+                           <p className="relative z-10 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">Directing AI coding agents to ship production apps in 14–20 days with Supabase webhooks, Upstash Redis rate limiting, Docker, and 200+ automated tests.</p>
                          </motion.div>
                       </div>
                   </section>
@@ -1304,26 +1305,30 @@ export default function App() {
                          <div>
                            <h3 className="text-xl font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
                              Founder &amp; Product Architect
-                             <span className="text-neutral-900 dark:text-neutral-100 text-sm font-semibold">&bull; MediStock</span>
+                             <span className="text-neutral-900 dark:text-neutral-100 text-sm font-semibold">&bull; StackPharmacy &amp; Founder CRM</span>
                            </h3>
-                           <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">Cloud Pharmacy SaaS &amp; POS Platform &bull; medistock-pos.vercel.app</p>
+                           <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">Cloud Pharmacy SaaS, GST POS &amp; Multi-Tenant CRM &bull; www.stackpharmacy.in &bull; medistock-admin.vercel.app</p>
                          </div>
                          <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
-                           2026 &ndash; Present
+                           2025 &ndash; Present
                          </span>
                        </div>
                        <ul className="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light mt-4">
                          <li className="flex items-start gap-2.5">
                            <span className="text-neutral-400 dark:text-neutral-500 font-bold">&mdash;</span>
-                           <span>Architected a multi-device B2B cloud pharmacy POS with FEFO automated batch allocation and row-level SELECT ... FOR UPDATE locks on PostgreSQL, eliminating negative stock across concurrent billing counters.</span>
+                           <span>Scaled StackPharmacy (www.stackpharmacy.in) with an interactive 3-step Bill-Scan Hero simulator, Savings Calculator, Ctrl+K Command Palette, Alerts Popover, F2/F8 POS shortcuts, FEFO row-level SELECT ... FOR UPDATE batch locks, 3,300-row/1.834s UNNEST WAN imports, 3.60 MB Capacitor 8.5 Android APK, and 200+ automated backend &amp; SSR tests.</span>
                          </li>
                          <li className="flex items-start gap-2.5">
                            <span className="text-neutral-400 dark:text-neutral-500 font-bold">&mdash;</span>
-                           <span>Engineered Scale-Hardened Excel/CSV Import Wizard with Marg ERP/TradeEasy auto-detection, using PostgreSQL UNNEST 500-row chunking to commit 3,300 rows in 1.834s over WAN with idempotent replace semantics.</span>
+                           <span>Replaced legacy Gemini invoice scanner delays with pure NVIDIA NIM Vision (nvidia/nemotron-parse + minimaxai/minimax-m3.1-flash) plus quality-gated WASM Tesseract.js &amp; PDF.js fallback; shipped a full Indian GST &amp; Retail POS engine (MRP tax-inclusive/exclusive, CGST/SGST split, HSN codes, GSTR-1 export, Cash/UPI/Card/Khata) and production Dockerfiles for AWS migration.</span>
                          </li>
                          <li className="flex items-start gap-2.5">
                            <span className="text-neutral-400 dark:text-neutral-500 font-bold">&mdash;</span>
-                           <span>Built Dual-Layer Wholesale Invoice Scanner using Google Gemini 3.6 Flash Vision with on-device WASM Tesseract.js fallback, 1-click WhatsApp digital bills (HMAC-signed), and 3.60 MB native Android APK (Capacitor 8.5).</span>
+                           <span>Built companion StackPharmacy Founder CRM (medistock-admin.vercel.app) using Next.js 14, TypeScript, NextAuth, TanStack Query &amp; GPay-style 4-digit PIN lock — featuring a 3-tab command center (Overview, Stores slide-over drawer, Money Hub), Razorpay payment links, WhatsApp renewal alerts, per-store GST/HSN insights, and remote impersonation.</span>
+                         </li>
+                         <li className="flex items-start gap-2.5">
+                           <span className="text-neutral-400 dark:text-neutral-500 font-bold">&mdash;</span>
+                           <span>Automated 3D Marketing Ads Pipeline (marketing_ads/): Built Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product &amp; Reels video ad rendering workflows.</span>
                          </li>
                        </ul>
                      </div>
@@ -1332,10 +1337,10 @@ export default function App() {
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                           <div>
                             <h3 className="text-xl font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-                              Systems &amp; Gameplay Developer (R&amp;D)
-                              <span className="text-cyan-600 dark:text-cyan-400 text-sm font-semibold">&bull; Unreal Engine 5 &amp; MCP</span>
+                              Systems, 3D Pipeline &amp; Gameplay Developer (R&amp;D)
+                              <span className="text-cyan-600 dark:text-cyan-400 text-sm font-semibold">&bull; Unreal Engine 5, Blender 5.2 &amp; MCP</span>
                             </h3>
-                            <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">3D Interactive Mechanics &bull; Blender Pipelines &bull; Agentic Game Tooling</p>
+                            <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">3D Interactive Mechanics &bull; Blender 5.2 + MCP Pipelines &bull; Agentic Game Tooling</p>
                           </div>
                           <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400">
                             2025 &ndash; Present
@@ -1344,11 +1349,15 @@ export default function App() {
                         <ul className="space-y-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light mt-4">
                           <li className="flex items-start gap-2.5">
                             <span className="text-cyan-500 font-bold">&mdash;</span>
+                            <span>Built automated Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product showcase &amp; Reels video ad pipelines driven by deterministic scene and camera scripting.</span>
+                          </li>
+                          <li className="flex items-start gap-2.5">
+                            <span className="text-cyan-500 font-bold">&mdash;</span>
                             <span>Engineered real-time gameplay mechanics, character locomotion physics, and environment blockouts in Unreal Engine 5 using custom Blender 3D models.</span>
                           </li>
                           <li className="flex items-start gap-2.5">
                             <span className="text-cyan-500 font-bold">&mdash;</span>
-                            <span>Integrated Model Context Protocol (MCP) plugins to connect LLMs with Unreal Engine runtime, enabling AI-assisted world generation and agentic NPC behavior pipelines.</span>
+                            <span>Integrated Model Context Protocol (MCP) plugins to connect LLMs with Blender and Unreal Engine runtimes, enabling AI-assisted scene automation and agentic NPC behavior pipelines.</span>
                           </li>
                           <li className="flex items-start gap-2.5">
                             <span className="text-cyan-500 font-bold">&mdash;</span>
@@ -1395,10 +1404,13 @@ export default function App() {
                          {[
                            "B2B SaaS Architecture",
                            "Multi-Tenant RBAC",
+                           "Indian GST & POS Engines",
                            "AI Agent Pipelines",
                            "Multi-LLM Failover",
                            "Google HomeGraph Ecosystem",
                            "Payment Systems (Razorpay)",
+                           "Blender 5.2 + MCP 3D",
+                           "Docker & AWS Migration",
                            "Algorithmic Pricing Engines",
                            "Commercial IoT & ESP32",
                            "OTA Firmware Deployment",
@@ -1437,6 +1449,10 @@ export default function App() {
                          <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-6 transition-colors">Certifications &amp; Architecture Training</h3>
                          <div className="space-y-4 text-sm text-neutral-600 dark:text-neutral-300 transition-colors bg-white/40 dark:bg-[#111111]/40 p-6 rounded-2xl border border-white/60 dark:border-white/5 backdrop-blur-sm">
                            <div className="border-b border-neutral-200/50 dark:border-neutral-800/50 pb-3">
+                              <p className="font-medium text-neutral-900 dark:text-neutral-100">LearnTube.ai (Backed by Google for Startups) &mdash; Senior TypeScript &amp; Python Engineering</p>
+                              <span className="text-neutral-400 dark:text-neutral-500 text-xs font-bold uppercase tracking-widest mt-1 block">10/10 Score &bull; Top 1% of the Week</span>
+                           </div>
+                           <div className="border-b border-neutral-200/50 dark:border-neutral-800/50 pb-3 pt-1">
                               <p className="font-medium text-neutral-900 dark:text-neutral-100">Full-Stack Cloud &amp; Microservices Architecture</p> 
                               <span className="text-neutral-400 dark:text-neutral-500 text-xs font-bold uppercase tracking-widest mt-1 block">Production SaaS &amp; Distributed Systems</span>
                            </div>
@@ -1658,7 +1674,7 @@ export default function App() {
                           <div>
                             <h4 className="text-lg font-medium text-neutral-900 dark:text-neutral-100">Zero-to-One Shipping Velocity</h4>
                             <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed mt-2 font-light">
-                              Demonstrated ability to turn product concepts into live, fully-functional production software (MediStock, UsedTech Market) in weeks by leveraging AI-accelerated development and modular architecture.
+                              Demonstrated ability to turn product concepts into live, fully-functional production software (StackPharmacy &amp; Founder CRM, UsedTech Market) in weeks by leveraging AI-accelerated development and modular architecture.
                             </p>
                           </div>
                         </div>
