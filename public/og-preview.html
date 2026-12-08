@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OG Social Card — Mohammad Naved</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #050505;
+      color: #f5f5f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .card-frame {
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    #og-card {
+      width: 1200px;
+      height: 630px;
+      position: relative;
+      background-color: #0a0a0a;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 50px 56px 46px 56px;
+    }
+
+    /* Minimalist 30px architectural grid matching src/index.css */
+    .grid-layer {
+      position: absolute;
+      inset: 0;
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle architectural ambient glows matching App.tsx */
+    .glow-indigo {
+      position: absolute;
+      top: -180px;
+      left: -120px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .glow-emerald {
+      position: absolute;
+      bottom: -200px;
+      right: -100px;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.11) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Subtle architectural corner framing lines */
+    .frame-border {
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0%, rgba(255, 255, 255, 0.004) 100%);
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Header row */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #111111;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: #10B981;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.14);
+    }
+
+    .brand-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a3a3a3;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+    }
+
+    /* Main Hero Block */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: auto 0;
+      padding: 10px 0;
+    }
+
+    .hero-name {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #ffffff 0%, #e5e5e5 55%, #a3a3a3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #ffffff;
+    }
+
+    .hero-role {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #f5f5f5;
+    }
+
+    .hero-role .sep {
+      color: #10B981;
+      margin: 0 12px;
+      font-weight: 700;
+    }
+
+    /* Verified Proof Pills */
+    .pills-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pills-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #737373;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e5e5e5;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .proof-pill.highlight {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09) 0%, rgba(18, 18, 18, 0.95) 100%);
+      color: #ffffff;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      flex-shrink: 0;
+    }
+
+    .pill-dot.subtle {
+      background: #a3a3a3;
+    }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-links {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e5e5e5;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links .dot-sep {
+      color: #10B981;
+      font-weight: 700;
+    }
+
+    .footer-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #737373;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-frame">
+    <div id="og-card">
+      <div class="grid-layer"></div>
+      <div class="glow-indigo"></div>
+      <div class="glow-emerald"></div>
+      <div class="frame-border"></div>
+
+      <div class="content">
+        <div class="top-bar">
+          <div class="brand-mark">
+            <div class="monogram">MN</div>
+            <span class="brand-label">Architectural Engineering Portfolio</span>
+          </div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Open to AI &amp; Full-Stack Roles</span>
+          </div>
+        </div>
+
+        <div class="hero-block">
+          <h1 class="hero-name">Mohammad Naved</h1>
+          <div class="hero-role">
+            <span>AI-Assisted Developer</span>
+            <span class="sep">&bull;</span>
+            <span>Prompt Engineer</span>
+            <span class="sep">&bull;</span>
+            <span>Full-Stack Product Builder</span>
+          </div>
+
+          <div class="pills-section">
+            <div class="pills-eyebrow">Verified Shipped Systems &amp; Credentials</div>
+            <div class="pills-row">
+              <div class="proof-pill highlight">
+                <span class="pill-dot"></span>
+                <span>StackPharmacy SaaS</span>
+              </div>
+              <div class="proof-pill">
+                <span class="pill-dot subtle"></span>
+                <span>Founder CRM</span>
+              </div>
+              <div class="proof-pill highlight">
+                <span class="pill-dot"></span>
+                <span>4Layers IoT (71/75 Google Certified)</span>
+              </div>
+              <div class="proof-pill highlight">
+                <span class="pill-dot"></span>
+                <span>LearnTube Top 1% (10/10)</span>
+              </div>
+              <div class="proof-pill">
+                <span class="pill-dot subtle"></span>
+                <span>Blender 5.2 + MCP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-links">
+            <span>mohammad-naved-portfolio.vercel.app</span>
+            <span class="dot-sep">&bull;</span>
+            <span>github.com/MD-NAVED</span>
+          </div>
+          <div class="footer-tag">SaaS &bull; IoT &bull; Multi-LLM &bull; 3D MCP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
