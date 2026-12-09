@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohammad Naved - Resume</title>
   <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -15,8 +20,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #ffffff;
       color: #111111;
-      font-size: 11px;
-      line-height: 1.55;
+      font-size: 9.5pt;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #1f2937;
+      text-decoration: none;
+      border-bottom: 0.6px solid #cbd5e1;
     }
 
     .page {
@@ -24,28 +36,23 @@
       height: 297mm;
       margin: 0 auto;
       background: #ffffff;
-      padding: 27px 38px;
+      padding: 0.45in 0.46in;
       box-sizing: border-box;
-      page-break-after: always;
-      break-after: page;
       overflow: hidden;
-      position: relative;
-    }
-    .page:last-child {
-      page-break-after: auto;
-      break-after: auto;
     }
 
     @media print {
-      body { background: #ffffff; }
+      html, body {
+        background: #ffffff;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+      }
       .page {
         margin: 0;
         border: none;
         box-shadow: none;
-        page-break-after: always;
-        break-after: page;
-      }
-      .page:last-child {
         page-break-after: auto;
         break-after: auto;
       }
@@ -54,114 +61,68 @@
     /* ---- HEADER ---- */
     .header {
       text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1.25px solid #111111;
       margin-bottom: 10px;
     }
     .header-name {
-      font-size: 24px;
+      font-size: 19.5pt;
       font-weight: 700;
       letter-spacing: 0.5px;
-      margin-bottom: 3.5px;
+      line-height: 1.15;
+      margin-bottom: 2px;
       color: #0a0a0a;
     }
     .header-title {
-      font-size: 11.5px;
+      font-size: 10.5pt;
       font-weight: 600;
-      color: #2b2b2b;
-      margin-bottom: 4px;
-      letter-spacing: 0.3px;
+      color: #1f2937;
+      line-height: 1.25;
+      margin-bottom: 3.5px;
+      letter-spacing: 0.25px;
     }
     .header-contact {
-      font-size: 10.5px;
-      color: #444444;
-      line-height: 1.55;
+      font-size: 9pt;
+      color: #374151;
+      line-height: 1.4;
     }
-
-    /* ---- DIVIDER ---- */
-    hr.divider {
-      border: none;
-      border-top: 1.25px solid #111111;
-      margin: 9.5px 0;
+    .header-contact a {
+      color: #1f2937;
     }
 
     /* ---- SECTION ---- */
     .section {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .section:last-child {
       margin-bottom: 0;
     }
     .section-title {
-      font-size: 11.5px;
+      font-size: 10pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      border-bottom: 0.75px solid #444444;
-      padding-bottom: 3px;
-      margin-bottom: 8.5px;
-      color: #0a0a0a;
-    }
-
-    /* ---- ENTRY ---- */
-    .entry {
-      margin-bottom: 11px;
-    }
-    .entry:last-child {
-      margin-bottom: 0;
-    }
-    .entry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 2px;
-    }
-    .entry-title {
-      font-size: 11.75px;
-      font-weight: 700;
-      color: #0a0a0a;
-    }
-    .entry-date {
-      font-size: 10.5px;
-      font-weight: 500;
-      font-style: italic;
-      color: #555555;
-    }
-    .entry-sub {
-      font-size: 10.5px;
-      font-style: italic;
-      color: #444444;
+      letter-spacing: 0.7px;
+      border-bottom: 0.75px solid #374151;
+      padding-bottom: 2px;
       margin-bottom: 5px;
+      color: #0a0a0a;
+      line-height: 1.2;
     }
 
-    /* ---- BULLETS ---- */
-    ul.blist {
-      list-style: none;
-      padding-left: 0;
-      margin: 0;
-    }
-    ul.blist li {
-      padding-left: 14px;
-      position: relative;
-      margin-bottom: 4.5px;
-      color: #222222;
-      line-height: 1.54;
-      font-size: 11px;
-    }
-    ul.blist li:last-child {
-      margin-bottom: 0;
-    }
-    ul.blist li::before {
-      content: "-";
-      position: absolute;
-      left: 0;
-      color: #555555;
-      font-weight: 700;
+    /* ---- SUMMARY ---- */
+    .summary-text {
+      font-size: 9.5pt;
+      line-height: 1.42;
+      color: #1f2937;
+      text-align: left;
     }
 
     /* ---- SKILLS ---- */
     .skill-row {
-      margin-bottom: 5px;
-      line-height: 1.54;
-      font-size: 11px;
+      font-size: 9.5pt;
+      line-height: 1.38;
+      margin-bottom: 3px;
+      color: #1f2937;
     }
     .skill-row:last-child {
       margin-bottom: 0;
@@ -171,76 +132,119 @@
       color: #0a0a0a;
     }
 
-    /* ---- SUMMARY ---- */
-    .summary-text {
-      line-height: 1.58;
-      color: #222222;
-      font-size: 11px;
-      text-align: justify;
+    /* ---- ENTRY ---- */
+    .entry {
+      margin-bottom: 9px;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 1.5px;
+    }
+    .entry-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0a0a0a;
+      line-height: 1.25;
+    }
+    .entry-date {
+      font-size: 9pt;
+      font-weight: 500;
+      font-style: italic;
+      color: #4b5563;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .entry-sub {
+      font-size: 9pt;
+      font-style: italic;
+      color: #374151;
+      line-height: 1.35;
+      margin-bottom: 3.5px;
+    }
+    .entry-sub a {
+      color: #1f2937;
+    }
+
+    /* ---- BULLETS ---- */
+    ul.blist {
+      list-style-type: disc;
+      padding-left: 14px;
+      margin: 0;
+    }
+    ul.blist li {
+      margin-bottom: 3px;
+      color: #1f2937;
+      line-height: 1.38;
+      font-size: 9.5pt;
+    }
+    ul.blist li:last-child {
+      margin-bottom: 0;
+    }
+    ul.blist li::marker {
+      color: #4b5563;
+      font-size: 8.5pt;
+    }
+    ul.blist li a {
+      color: #111111;
     }
   </style>
 </head>
 <body>
 
-<!-- ========== PAGE 1 ========== -->
 <div class="page">
 
   <!-- HEADER -->
   <div class="header">
     <div class="header-name">MOHAMMAD NAVED</div>
-    <div class="header-title">AI-Assisted Developer | Prompt Engineer | Full-Stack Product Builder</div>
+    <div class="header-title">Full-Stack &amp; AI Software Engineer</div>
     <div class="header-contact">
-      Indore, Madhya Pradesh, India &bull; +91 9753880839 &bull; andyk4548@gmail.com<br>
-      linkedin.com/in/md-naved-2b79b8382 &bull; github.com/MD-NAVED &bull; mohammad-naved-portfolio.vercel.app
+      Indore, Madhya Pradesh, India &bull; <a href="tel:+919753880839">+91 9753880839</a> &bull; <a href="mailto:andyk4548@gmail.com">andyk4548@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/md-naved-2b79b8382">linkedin.com/in/md-naved-2b79b8382</a> &bull; <a href="https://github.com/MD-NAVED">github.com/MD-NAVED</a> &bull; <a href="https://mohammad-naved-portfolio.vercel.app">mohammad-naved-portfolio.vercel.app</a>
     </div>
   </div>
-
-  <hr class="divider">
 
   <!-- PROFESSIONAL SUMMARY -->
   <div class="section">
     <div class="section-title">Professional Summary</div>
     <p class="summary-text">
-      AI-assisted developer who designs, ships, and tests full-stack SaaS platforms, commercial IoT systems, and LLM-powered applications by directing autonomous AI coding agents and workflows. Hands-on experience integrating multi-model LLM APIs (Claude, Gemini, NVIDIA NIM, GLM), structured prompt pipelines, natural-language-to-SQL querying, and cloud deployment. Owns end-to-end system architecture, schema contracts, testing gates, and edge-case debugging while directing AI agents for rapid, clean execution. Shipped a Google-certified Smart Home system (71/75 tests passed), StackPharmacy B2B SaaS &amp; Founder CRM, and Analyst.AI. B.Tech in Computer Science.
+      Full-Stack &amp; AI Software Engineer architecting SaaS platforms, multi-LLM systems, and certified IoT ecosystems. Experienced with TypeScript, React/Next.js, Python/FastAPI, PostgreSQL (RLS), and multi-LLM failover gateways (Claude, Gemini, NVIDIA NIM, GLM, Groq). Shipped 4Layers (71/75 Google tests), StackPharmacy &amp; Founder CRM, and Analyst.AI.
     </p>
   </div>
-
-  <hr class="divider">
 
   <!-- TECHNICAL SKILLS -->
   <div class="section">
     <div class="section-title">Technical Skills</div>
-    <div class="skill-row"><span class="skill-label">AI &amp; LLM Engineering:</span> Multi-LLM APIs (Claude, Gemini, NVIDIA NIM, GLM), Prompt Engineering, Agentic Workflows, Natural-Language-to-SQL, Blender 5.2 &amp; MCP (3D Automation)</div>
-    <div class="skill-row"><span class="skill-label">Web Technologies:</span> React 18/19, Next.js 14-16, TypeScript, JavaScript, Material UI 6, Tailwind CSS v4, Vite, HTML5/CSS3</div>
-    <div class="skill-row"><span class="skill-label">Backend &amp; Databases:</span> FastAPI (Python), Node.js, Express, REST APIs, PostgreSQL (RLS), Supabase, Upstash Redis, DuckDB, Razorpay, Power BI</div>
-    <div class="skill-row"><span class="skill-label">IoT, Cloud &amp; DevOps:</span> ESP32 Firmware, MQTT, AWS IoT Core, AWS App Runner, Docker, Capacitor Android, Vercel, GitHub Actions CI/CD</div>
+    <div class="skill-row"><span class="skill-label">Languages &amp; Frontend:</span> TypeScript, JavaScript, Python, React 18/19, Next.js 14&ndash;16, Tailwind CSS, Material UI</div>
+    <div class="skill-row"><span class="skill-label">Backend &amp; Data:</span> FastAPI, Node.js, Express, REST APIs, PostgreSQL (RLS), Supabase, Upstash Redis, DuckDB</div>
+    <div class="skill-row"><span class="skill-label">AI &amp; LLMs:</span> Multi-LLM APIs (Claude, Gemini, NVIDIA NIM, GLM, Groq), Structured Outputs, Context Caching, NL-to-SQL, MCP</div>
+    <div class="skill-row"><span class="skill-label">Cloud, DevOps &amp; IoT:</span> AWS (IoT Core, App Runner), Docker, GitHub Actions CI/CD, Vercel, Capacitor Android, ESP32, MQTT</div>
   </div>
 
-  <hr class="divider">
-
-  <!-- EXPERIENCE -->
+  <!-- PROFESSIONAL EXPERIENCE -->
   <div class="section">
     <div class="section-title">Professional Experience</div>
 
-    <!-- Codtrex AI -->
     <div class="entry">
       <div class="entry-top">
-        <span class="entry-title">Codtrex AI &mdash; Boutique AI Engineering Studio</span>
-        <span class="entry-date">2025 - Present</span>
+        <span class="entry-title">Codtrex AI &mdash; Founder &amp; Software Engineer</span>
+        <span class="entry-date">2025 &ndash; Present</span>
       </div>
-      <div class="entry-sub">Founder and AI Engineer &bull; codtrex.vercel.app &bull; React 19, Vite, Tailwind CSS, Supabase, Vercel</div>
+      <div class="entry-sub">Boutique Engineering Studio &bull; <a href="https://codtrex.vercel.app">codtrex.vercel.app</a> &bull; React 19, Vite, Tailwind CSS, Supabase, Vercel</div>
       <ul class="blist">
-        <li>Run a boutique AI engineering studio delivering production-grade web applications, multi-LLM integrations, and IoT platforms with 14-20 day rapid turnaround.</li>
-        <li>Architected multi-provider AI failover gateway (Claude, Gemini, NVIDIA NIM, GLM, Groq) with context caching and dynamic language detection.</li>
-        <li>Built and deployed the studio website with an interactive AI chat assistant, productized service tiers, and architecture case studies.</li>
-        <li>Deliver client products by defining data schemas, writing structured prompts for AI coding agents, reviewing code diffs, and running regression tests before deployment.</li>
+        <li>Operate a boutique engineering studio delivering production web apps, multi-LLM systems, and IoT platforms.</li>
+        <li>Architected a multi-provider AI failover gateway (Claude, Gemini, NVIDIA NIM, GLM, Groq) with context caching and dynamic language detection.</li>
+        <li>Own end-to-end client delivery spanning PostgreSQL schema design, full-stack TypeScript/Python engineering, automated testing, and Vercel/AWS deployment.</li>
       </ul>
     </div>
   </div>
 
-  <hr class="divider">
-
-  <!-- FEATURED PROJECTS (PART 1) -->
+  <!-- FEATURED PROJECTS -->
   <div class="section">
     <div class="section-title">Featured Projects</div>
 
@@ -248,43 +252,29 @@
     <div class="entry">
       <div class="entry-top">
         <span class="entry-title">4Layers &mdash; Smart Home IoT Ecosystem (Google Certified)</span>
-        <span class="entry-date">2025 - Present</span>
+        <span class="entry-date">2025 &ndash; Present</span>
       </div>
       <div class="entry-sub">ESP32 C++, AWS IoT Core, MQTT, React Native, FastAPI, Docker, Google Smart Home API</div>
       <ul class="blist">
-        <li>Passed 71 of 75 automated test cases in the official Google Home Test Suite; devices verified, listed, and fully functional in the Google Home app.</li>
-        <li>Designed 3-source real-time state synchronization (ESP32 hardware, AWS IoT Core MQTT, Google Home) ensuring physical switches, mobile app, and voice commands stay consistent.</li>
-        <li>Diagnosed and resolved a certification-blocking issue where Google Home reverted local device states during async verification, by engineering a custom QA Hold Mode with automated TTL.</li>
-        <li>Implemented over-the-air (OTA) firmware updates with version pinning and dual-partition (A/B) rollback safety for zero-touch device maintenance.</li>
-        <li>Designed custom ESP32 hardware: 4-channel relay switch boards and multi-speed fan regulators; provisioned per-device mTLS certificates through AWS IoT Core.</li>
+        <li>Earned Google Smart Home certification (71/75 automated test cases passed in the official Google Home Test Suite) with production Google Home control.</li>
+        <li>Engineered 3-source real-time state sync (ESP32, AWS IoT Core MQTT, Google Home) and fixed async verification drift via a custom QA Hold Mode TTL.</li>
+        <li>Implemented dual-partition (A/B) OTA firmware updates with rollback safety across custom ESP32 hardware provisioned with per-device AWS IoT Core mTLS certs.</li>
       </ul>
     </div>
 
     <!-- StackPharmacy & Founder CRM -->
     <div class="entry">
       <div class="entry-top">
-        <span class="entry-title">StackPharmacy &amp; Founder CRM &mdash; Cloud Pharmacy SaaS, GST POS &amp; Multi-Tenant Admin</span>
-        <span class="entry-date">2025 - Present</span>
+        <span class="entry-title">StackPharmacy &amp; Founder CRM &mdash; B2B Cloud Pharmacy SaaS</span>
+        <span class="entry-date">2025 &ndash; Present</span>
       </div>
-      <div class="entry-sub">React 18, Next.js 14, NVIDIA NIM, PostgreSQL (RLS), Capacitor Android, Razorpay, Docker &bull; stackpharmacy.in</div>
+      <div class="entry-sub">React 18, Next.js 14, NVIDIA NIM, PostgreSQL (RLS), Capacitor, Razorpay &bull; <a href="https://www.stackpharmacy.in">stackpharmacy.in</a> &bull; <a href="https://github.com/MD-NAVED/StackPharmacy">github.com/MD-NAVED/StackPharmacy</a></div>
       <ul class="blist">
-        <li>Rebranded &amp; scaled B2B cloud pharmacy platform (FEFO batch allocation with SELECT ... FOR UPDATE row locks, 3,300 rows in 1.83s WAN import, 3.6 MB Capacitor Android APK, interactive POS &amp; Ctrl+K workflow).</li>
-        <li>Built pure NVIDIA NIM Vision invoice scanner (Nemotron Parse + MiniMax M3.1) with quality-gated WASM Tesseract OCR fallback &amp; full Indian GST/CGST/SGST/HSN/GSTR-1 billing engine.</li>
-        <li>Built companion Next.js 14 Founder Superadmin CRM (medistock-admin.vercel.app) with NextAuth + 4-digit PIN lock, 3-tab Overview/Stores/Money Hub, Razorpay payment links, GST/HSN insights &amp; store impersonation.</li>
-        <li>Automated Blender 5.2 (EEVEE/Cycles) + MCP 30fps 3D product &amp; Reels video ad pipelines and prepared Dockerfiles for AWS migration.</li>
+        <li>Engineered FEFO batch allocation using PostgreSQL SELECT ... FOR UPDATE row locks and RLS, 3,300-row WAN import in 1.83s, and a 3.6 MB Capacitor Android APK.</li>
+        <li>Built an NVIDIA NIM Vision invoice scanner (Nemotron Parse + MiniMax M3.1) with WASM Tesseract fallback and full Indian GST/HSN/GSTR-1 billing engine.</li>
+        <li>Shipped companion Next.js 14 Founder Superadmin CRM (<a href="https://medistock-admin.vercel.app">medistock-admin.vercel.app</a>) with NextAuth, 4-digit PIN lock, Razorpay payment links, and store impersonation.</li>
       </ul>
     </div>
-
-  </div>
-
-</div>
-
-<!-- ========== PAGE 2 ========== -->
-<div class="page">
-
-  <!-- PROJECTS (PART 2) -->
-  <div class="section" style="padding-top: 4px;">
-    <div class="section-title">Projects (Continued)</div>
 
     <!-- Analyst.AI -->
     <div class="entry">
@@ -292,88 +282,21 @@
         <span class="entry-title">Analyst.AI &mdash; AI-Powered Data Analytics Suite</span>
         <span class="entry-date">2025</span>
       </div>
-      <div class="entry-sub">React, TypeScript, Recharts, Gemini API, DuckDB, SQL &bull; analystdotai.vercel.app</div>
+      <div class="entry-sub">React, TypeScript, Gemini API, DuckDB, Recharts, SQL &bull; <a href="https://analystdotai.vercel.app/">analystdotai.vercel.app</a></div>
       <ul class="blist">
-        <li>Built an AI analytics platform with an AI Auto-Analyst chat interface converting natural-language queries into deterministic SQL for CSV and Excel datasets.</li>
-        <li>Engineered deterministic SQL execution safeguards: enforced read-only database roles and executed queries in-memory using DuckDB to prevent dangerous operations.</li>
-        <li>Developed ML Lab and automated data cleaning modules for outlier detection, duplicate removal, model explanation, and executive PDF reports.</li>
-        <li>Designed the end-to-end data pipeline, SQL execution engine, and dynamic interactive chart rendering using Recharts.</li>
-      </ul>
-    </div>
-
-    <!-- UsedTech Market -->
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">UsedTech Market &mdash; C2C Electronics Marketplace</span>
-        <span class="entry-date">2025</span>
-      </div>
-      <div class="entry-sub">Next.js 15/16, React 19, TypeScript, Supabase, Tailwind CSS v4</div>
-      <ul class="blist">
-        <li>Designed and shipped a consumer-to-consumer marketplace for buying and selling certified used electronics with real-time listings and seller dashboards.</li>
-        <li>Built on Next.js App Router with server-side rendering for SEO-optimized product pages and Supabase real-time subscriptions for instant listing updates.</li>
-        <li>Defined the full relational data model, authentication flow, image upload pipelines, and complete listing lifecycle (draft, published, sold).</li>
-        <li>Implemented role-based access control (RBAC) and seller verification checks to safeguard marketplace transactions against fraud.</li>
-      </ul>
-    </div>
-
-    <!-- Interactive Portfolio -->
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">Interactive Portfolio &amp; Automation Pipeline</span>
-        <span class="entry-date">2025</span>
-      </div>
-      <div class="entry-sub">React 19, TypeScript, Tailwind CSS v4, Node.js, Puppeteer, Gemini API &bull; mohammad-naved-portfolio.vercel.app</div>
-      <ul class="blist">
-        <li>Built a responsive, dark/light mode single-page portfolio featuring an interactive Gemini-powered AI chatbot assistant and terminal emulator.</li>
-        <li>Automated resume PDF generation from HTML source using a Node.js and Puppeteer pipeline for pixel-perfect A4 rendering.</li>
-        <li>Integrated hardware-accelerated micro-interactions, dark/light theme persistence, and automated Vercel CI/CD deployment pipelines.</li>
+        <li>Built an NL-to-SQL analytics platform (React, TypeScript, Gemini API, DuckDB, Recharts) generating interactive visualizations from CSV and Excel data.</li>
+        <li>Enforced deterministic read-only in-memory DuckDB SQL execution safeguards to isolate analytical queries and block destructive write operations.</li>
+        <li>Developed automated data cleaning, statistical model output explanations, and executive PDF reporting.</li>
       </ul>
     </div>
   </div>
 
-  <hr class="divider">
-
-  <!-- AI ENGINEERING METHODOLOGY -->
-  <div class="section">
-    <div class="section-title">AI Engineering &amp; Verification Methodology</div>
-    <ul class="blist">
-      <li><span class="skill-label">Contract &amp; Schema First:</span> Define strict data contracts, TypeScript interfaces, and PostgreSQL schemas before prompting AI agents, eliminating API hallucinations and schema drift.</li>
-      <li><span class="skill-label">Automated Verification Gates:</span> Direct AI agents to write unit and integration test suites; execute automated test suites (e.g., Google Home 75-test certification suite) before code merge.</li>
-      <li><span class="skill-label">Deterministic Failsafes:</span> Enforce read-only locks, database row-level security (RLS), and in-memory execution boundaries (DuckDB) for high-risk operations.</li>
-      <li><span class="skill-label">Network &amp; Payload Inspection:</span> Profile API response latencies, inspect browser network payloads, and analyze PostgreSQL query execution plans rather than relying solely on visual outputs.</li>
-    </ul>
-  </div>
-
-  <hr class="divider">
-
-  <!-- EDUCATION -->
-  <div class="section">
-    <div class="section-title">Education</div>
-    <div class="entry">
-      <div class="entry-top">
-        <span class="entry-title">B.Tech, Computer Science &mdash; RGPV University, Indore</span>
-        <span class="entry-date">Graduated: 2025</span>
-      </div>
-      <div class="entry-sub">Rajiv Gandhi Proudyogiki Vishwavidyalaya &bull; Madhya Pradesh, India</div>
-      <ul class="blist">
-        <li><strong>Academic Focus:</strong> Systems Architecture, Full-Stack Web Development, Database Engineering, and Distributed Systems.</li>
-        <li><strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems (DBMS), Operating Systems, Computer Networks, Object-Oriented Programming (OOP), Software Engineering.</li>
-      </ul>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- CERTIFICATIONS -->
+  <!-- CERTIFICATIONS & ACHIEVEMENTS -->
   <div class="section">
     <div class="section-title">Certifications &amp; Achievements</div>
     <ul class="blist">
-      <li><strong>Google Smart Home Certification:</strong> 4Layers IoT Ecosystem (71 of 75 automated test cases passed in official Google Home Test Suite).</li>
-      <li><strong>LearnTube.ai (Backed by Google for Startups):</strong> Senior TypeScript &amp; Python Engineering Assessment &mdash; 10/10 Score (Top 1% of the Week).</li>
-      <li><strong>Generative AI with Gemini:</strong> Prompt Engineering and LLM Application Development.</li>
-      <li><strong>Python for Data Analysis and Visualization:</strong> Exploratory data analysis, Pandas, and automated visualization pipelines.</li>
-      <li><strong>SQL for Data Analytics:</strong> Multi-table relational queries, joins, subqueries, and database schema normalization.</li>
-      <li><strong>Power BI:</strong> Interactive dashboard design, DAX data modeling, and business intelligence reporting.</li>
+      <li><strong>Google Smart Home Certification</strong> &mdash; 4Layers IoT Ecosystem (71/75 official automated test cases passed).</li>
+      <li><strong>LearnTube.ai (Google for Startups)</strong> &mdash; Senior TypeScript &amp; Python Engineering Assessment: 10/10 (Top 1%).</li>
     </ul>
   </div>
 
