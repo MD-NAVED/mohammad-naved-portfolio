@@ -233,7 +233,7 @@ const projectsData: ProjectItem[] = [
       {
         src: "/previews/founder-crm-login.png",
         alt: "StackPharmacy Founder Superadmin CRM login screen screenshot",
-        caption: "StackPharmacy Founder CRM — Next.js 14 Superadmin Portal (medistock-admin.vercel.app)"
+        caption: "StackPharmacy Founder CRM — Next.js 14 Superadmin Portal"
       },
       {
         src: "/previews/stackpharmacy-banner.png",
@@ -251,13 +251,13 @@ const projectsData: ProjectItem[] = [
       "FEFO Auto-Allocation & WAN Scale: Engineered nearest-expiry batch selection with atomic row-level SELECT ... FOR UPDATE locks on PostgreSQL, Marg ERP/TradeEasy Excel/CSV auto-detection via UNNEST 500-row chunking (3,300 rows in 1.834s over WAN with idempotent ON CONFLICT replace), a 3.60 MB Capacitor 8.5 Android APK, and 200+ automated backend & SSR tests.",
       "Pure NVIDIA NIM Vision Invoice Scanner: Replaced Gemini invoice scanner delays with pure NVIDIA NIM Vision (nvidia/nemotron-parse + minimaxai/minimax-m3.1-flash) plus quality-gated on-device WASM Tesseract.js & Mozilla PDF.js fallback.",
       "Full Indian GST & Retail POS Engine: MRP tax-inclusive/exclusive billing, CGST/SGST split, HSN codes, GSTR-1 export, Cash/UPI/Card/Khata (Udhaar) payment modes, HMAC-signed WhatsApp digital bills, Upstash Redis sliding-window rate limiting, and production Dockerfiles for AWS migration.",
-      "Built companion StackPharmacy Founder CRM (https://medistock-admin.vercel.app) using Next.js 14, TypeScript, NextAuth, TanStack Query & GPay-style 4-digit PIN lock — featuring a 3-tab command center (Overview, Stores slide-over drawer, Money Hub), Razorpay payment links, WhatsApp renewal alerts, per-store GST/HSN insights, and remote impersonation.",
+      "Built companion StackPharmacy Founder CRM using Next.js 14, TypeScript, NextAuth, TanStack Query & GPay-style 4-digit PIN lock — featuring a 3-tab command center (Overview, Stores slide-over drawer, Money Hub), Razorpay payment links, WhatsApp renewal alerts, per-store GST/HSN insights, and remote impersonation.",
       "Automated 3D Marketing Ads Pipeline (marketing_ads/): Built Blender 5.2 (EEVEE/Cycles) + Python + MCP 30fps 3D product & Reels video ad pipelines."
     ],
     deepDiveProblem: {
       issue: "Concurrent counter billing caused inventory race conditions where multiple chemists selling the same batch drove stock into negative quantities, while legacy Gemini invoice scanning introduced delays and multi-tenant stores needed full Indian GST/GSTR-1 billing and centralized founder oversight.",
       rootCause: "Standard non-locking SELECT queries read stale quantity snapshots before issuing UPDATE statements during parallel checkout transactions, while single-provider Gemini OCR calls created latency bottlenecks on dense wholesale invoices.",
-      solution: "Enforced row-level PostgreSQL locking via SELECT ... FOR UPDATE on FEFO batch deductions (verified by 200+ automated backend & SSR tests and 3,300-row/1.834s UNNEST WAN imports), switched to pure NVIDIA NIM Vision (nvidia/nemotron-parse + minimaxai/minimax-m3.1-flash) with quality-gated WASM Tesseract.js & PDF.js fallback, added full CGST/SGST/HSN/GSTR-1 billing with Dockerized AWS readiness, and shipped the Next.js 14 Founder CRM (https://medistock-admin.vercel.app) with 4-digit PIN lock, Razorpay payment links, WhatsApp renewals, and remote store impersonation."
+      solution: "Enforced row-level PostgreSQL locking via SELECT ... FOR UPDATE on FEFO batch deductions (verified by 200+ automated backend & SSR tests and 3,300-row/1.834s UNNEST WAN imports), switched to pure NVIDIA NIM Vision (nvidia/nemotron-parse + minimaxai/minimax-m3.1-flash) with quality-gated WASM Tesseract.js & PDF.js fallback, added full CGST/SGST/HSN/GSTR-1 billing with Dockerized AWS readiness, and shipped the companion Next.js 14 StackPharmacy Founder CRM with 4-digit PIN lock, Razorpay payment links, WhatsApp renewals, and remote store impersonation."
     }
   },
   {
@@ -1805,7 +1805,7 @@ export default function App() {
                              Founder &amp; Product Architect
                              <span className="text-neutral-900 dark:text-neutral-100 text-sm font-semibold">&bull; StackPharmacy &amp; Founder CRM</span>
                            </h3>
-                           <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">Cloud Pharmacy SaaS, GST POS &amp; Multi-Tenant CRM &bull; www.stackpharmacy.in &bull; medistock-admin.vercel.app</p>
+                           <p className="text-xs font-semibold text-neutral-400 dark:text-neutral-500 mt-0.5">Cloud Pharmacy SaaS, GST POS &amp; Multi-Tenant CRM &bull; www.stackpharmacy.in</p>
                          </div>
                          <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
                            2025 &ndash; Present
@@ -1822,7 +1822,7 @@ export default function App() {
                          </li>
                          <li className="flex items-start gap-2.5">
                            <span className="text-neutral-400 dark:text-neutral-500 font-bold">&mdash;</span>
-                           <span>Built companion StackPharmacy Founder CRM (medistock-admin.vercel.app) using Next.js 14, TypeScript, NextAuth, TanStack Query &amp; GPay-style 4-digit PIN lock — featuring a 3-tab command center (Overview, Stores slide-over drawer, Money Hub), Razorpay payment links, WhatsApp renewal alerts, per-store GST/HSN insights, and remote impersonation.</span>
+                           <span>Built companion StackPharmacy Founder CRM using Next.js 14, TypeScript, NextAuth, TanStack Query &amp; GPay-style 4-digit PIN lock — featuring a 3-tab command center (Overview, Stores slide-over drawer, Money Hub), Razorpay payment links, WhatsApp renewal alerts, per-store GST/HSN insights, and remote impersonation.</span>
                          </li>
                          <li className="flex items-start gap-2.5">
                            <span className="text-neutral-400 dark:text-neutral-500 font-bold">&mdash;</span>

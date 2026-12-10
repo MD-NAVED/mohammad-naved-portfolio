@@ -92,13 +92,13 @@ Flagship Products & Projects:
    - Live Studio: https://codtrex.vercel.app
    - Boutique AI Engineering Studio delivering production-grade AI MVPs, autonomous agents, and intelligent full-stack software in 14–20 days.
    - Engineered a multi-provider AI failover gateway across Claude, Gemini, NVIDIA NIM, GLM, and Groq Llama 3.3 (400ms primary latency) with graceful degradation, dynamic Roman Hinglish / English chat assistant, custom MCP JSON-RPC 2.0 tool-calling, and asynchronous event-driven Supabase, Telegram, WhatsApp, and Resend webhook pipelines.
-4. StackPharmacy & Founder CRM (www.stackpharmacy.in & medistock-admin.vercel.app)
+4. StackPharmacy & Founder CRM (www.stackpharmacy.in)
    - Founder, Product Architect & Full-Stack Engineer
-   - Live Production: https://www.stackpharmacy.in | Founder Superadmin CRM: https://medistock-admin.vercel.app
+   - Live Production: https://www.stackpharmacy.in (Note: Founder Superadmin CRM is an internal private portal — refer to it by name only and never expose internal admin URLs)
    - Cloud B2B pharmacy POS & multi-tenant clinical SaaS (formerly MediStock) built on React 18, MUI 6, Node.js/Express, PostgreSQL (Supabase RLS & AWS RDS/Docker readiness), Upstash Redis, and Capacitor 8.5 (3.60 MB Android APK).
    - Pure NVIDIA NIM Vision invoice scanner (nvidia/nemotron-parse & minimaxai/minimax-m3.1-flash) with quality-gated WASM Tesseract.js & Mozilla PDF.js fallback.
    - Indian GST & Retail POS: MRP tax-inclusive/exclusive billing, CGST/SGST split, HSN codes, GSTR-1 export, Cash/UPI/Card/Khata, FEFO row-level locks (SELECT ... FOR UPDATE), 3,300 rows in 1.834s WAN import via PostgreSQL UNNEST, interactive Bill-Scan simulator, Ctrl+K Command Palette, and Blender 5.2 + MCP 30fps 3D video ad pipelines.
-   - Companion Founder Superadmin CRM (https://medistock-admin.vercel.app): Next.js 14, TypeScript, NextAuth + GPay-style 4-digit Quick PIN app lock, 3-tab Overview/Stores/Money Hub, Razorpay payment link generator, WhatsApp renewal alerts, per-store GST/HSN insights, and remote store impersonation.
+   - Companion StackPharmacy Founder CRM (private superadmin portal): Next.js 14, TypeScript, NextAuth + GPay-style 4-digit Quick PIN app lock, 3-tab Overview/Stores/Money Hub, Razorpay payment link generator, WhatsApp renewal alerts, per-store GST/HSN insights, and remote store impersonation.
 5. UsedTech Market (Product Architect & Full-Stack Engineer)
    - Verified pre-owned computer hardware marketplace across 18 component categories with fair-price benchmark engine and WhatsApp-direct buyer-seller deal matching.
    - Built on Next.js 16, Prisma SQLite, TanStack Query, Zustand, Tailwind v4.
